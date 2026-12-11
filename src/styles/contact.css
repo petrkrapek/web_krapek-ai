@@ -1,0 +1,245 @@
+@import "./shared.css";
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+.hero {
+  min-height: 460px;
+}
+
+.hero-content {
+  padding-top: 132px;
+  padding-bottom: 72px;
+}
+
+.hero-desc {
+  max-width: 420px;
+  animation-delay: 260ms;
+}
+
+.hero-cta-wrap {
+  animation-delay: 380ms;
+}
+
+/* Contact cards section */
+.contact-cards-section {
+  padding-top: 16px;
+  padding-bottom: 120px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.contact-card {
+  background-color: var(--bg-soft);
+  border-radius: 22px;
+  min-height: 268px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: background-color 200ms ease, transform 600ms var(--ease-out), opacity 600ms var(--ease-out);
+}
+
+.contact-card--featured {
+  background-color: var(--bg-page);
+  border: 1px solid var(--line-rule);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.03);
+}
+
+.contact-card--featured:hover {
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.06);
+}
+
+.contact-card.reveal-pending {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.contact-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.contact-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.icon-tile {
+  width: 56px;
+  height: 56px;
+  border-radius: 20px;
+  background-color: var(--bg-tile);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lime-icon);
+  flex-shrink: 0;
+}
+
+.icon-tile svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.card-eyebrow {
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 400;
+  color: var(--muted-label);
+  padding-top: 6px;
+}
+
+.contact-card-body {
+  margin-top: 28px;
+}
+
+.card-title {
+  font-size: 20px;
+  line-height: 25px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--ink);
+}
+
+.contact-value {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 400;
+  color: var(--ink);
+  transition: opacity 150ms ease;
+}
+
+a.contact-value:hover {
+  opacity: 0.7;
+}
+
+.card-desc {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--muted-body);
+}
+
+.contact-card-footer {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.arrow-capsule {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 58px;
+  height: 32px;
+  padding: 3px;
+  border-radius: 30px;
+  background-color: var(--lime-capsule);
+}
+
+.arrow-circle {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--ink-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  transition: transform 200ms ease;
+}
+
+.contact-card:hover .arrow-circle {
+  transform: translateX(4px);
+}
+
+.arrow-circle svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .hero {
+    min-height: 360px;
+  }
+
+  .hero-content {
+    padding-top: 96px;
+    padding-bottom: 56px;
+  }
+
+  .hero-title {
+    font-size: 42px;
+    line-height: 46px;
+    letter-spacing: -1.6px;
+  }
+
+  .hero-desc {
+    max-width: 330px;
+  }
+
+  .hero-flow-wrap {
+    opacity: 0.25;
+    right: -180px;
+  }
+
+  .contact-cards-section {
+    padding-bottom: 84px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 150ms !important;
+  }
+  .hero-line,
+  .hero-desc,
+  .hero-cta-wrap,
+  .contact-card.reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -21,6 +21,7 @@ test('homepage', async () => {
   const r = await get('/');
   assert.equal(r.status, 200);
   const t = await r.text();
+  assert.match(t, /<link rel="canonical" href="https:\/\/krapek\.ai\/"/);
   assert.match(t, /krapek\.ai — AI studio/);
   assert.match(t, /mailto:info@krapek\.ai/);
   assert.doesNotMatch(t, /777 020 505|cdn-cgi|email-protection/);
@@ -42,6 +43,7 @@ test('contact page', async () => {
   const r = await get('/kontakt');
   assert.equal(r.status, 200);
   const t = await r.text();
+  assert.match(t, /<link rel="canonical" href="https:\/\/krapek\.ai\/kontakt"/);
   assert.match(t, /<h1[^>]*>[\s\S]*?Kontakt[\s\S]*?<\/h1>/);
   assert.match(t, /mailto:info@krapek\.ai/);
   assert.doesNotMatch(t, /<form/);

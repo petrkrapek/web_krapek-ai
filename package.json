@@ -3,11 +3,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "astro dev",
     "deploy": "wrangler deploy",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "build": "astro build",
+    "dev:worker": "wrangler dev"
   },
   "devDependencies": {
+    "astro": "^7.5.0",
     "wrangler": "^4.173.1"
+  },
+  "engines": {
+    "node": ">=22.23.4"
   }
 }
