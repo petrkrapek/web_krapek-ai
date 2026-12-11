@@ -33,7 +33,7 @@
       --ink-black: #000000;
       --ink-white: #ffffff;
       --muted-body: #666666;
-      --muted-faq: #777777;
+      --muted-faq: #757575;
       --muted-label: #888888;
       --muted-copy: #999999;
 
@@ -1201,6 +1201,25 @@
       .footer-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 32px 24px;
+      }
+    }
+
+    /* Klávesnice: viditelný fokus */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .site-footer a:focus-visible {
+      outline-color: var(--ink-white);
+    }
+
+    /* Mobil: nadpis hero se zalamuje přirozeně, bez osamocených slov */
+    @media (max-width: 700px) {
+      .hero-line-mask,
+      .hero-line {
+        display: inline;
       }
     }
 

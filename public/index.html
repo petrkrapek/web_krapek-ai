@@ -33,7 +33,7 @@
       --ink-black: #000000;
       --ink-white: #ffffff;
       --muted-body: #666666;
-      --muted-faq: #777777;
+      --muted-faq: #757575;
       --muted-label: #888888;
       --muted-copy: #999999;
 
@@ -1204,6 +1204,26 @@
       }
     }
 
+
+    /* Klávesnice: viditelný fokus */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .site-footer a:focus-visible {
+      outline-color: var(--ink-white);
+    }
+
+    /* Mobil: nadpis hero se zalamuje přirozeně, bez osamocených slov */
+    @media (max-width: 700px) {
+      .hero-line-mask,
+      .hero-line {
+        display: inline;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1305,7 +1325,7 @@
         <h1 class="hero-title">
           <span class="hero-line-mask"><span class="hero-line">Zaměřte se na to, co</span></span>
           <span class="hero-line-mask"><span class="hero-line">umíte nejlépe. Zbytek</span></span>
-          <span class="hero-line-mask"><span class="hero-line">převezme AI.</span></span>
+          <span class="hero-line-mask"><span class="hero-line">převezme&nbsp;AI.</span></span>
         </h1>
         <p class="hero-desc">
           Pomáháme firmám i jednotlivcům zavést AI do práce a automatizovat každodenní procesy. Získáte víc času na to, co je opravdu důležité.
