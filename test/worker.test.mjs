@@ -42,7 +42,7 @@ test('contact page', async () => {
   const r = await get('/kontakt');
   assert.equal(r.status, 200);
   const t = await r.text();
-  assert.match(t, /<h1 class="section-heading">Kontakt<\/h1>/);
+  assert.match(t, /<h1[^>]*>[\s\S]*?Kontakt[\s\S]*?<\/h1>/);
   assert.match(t, /mailto:info@krapek\.ai/);
   assert.doesNotMatch(t, /<form/);
 });

@@ -4,19 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kontakt — krapek.ai</title>
-  <meta name="claude:search" content="Kontaktní stránka AI studia krapek.ai v češtině s e-mailem a adresami poboček v Brně a Uherském Hradišti. Stejný světlý minimalistický vzhled jako hlavní stránka studia.">
+  <meta name="claude:search" content="Kontaktní stránka AI studia krapek.ai v češtině s e-mailem a adresami v Brně a Uherském Hradišti. Stejný světlý minimalistický vzhled jako hlavní stránka studia, karty s kontakty a odkazy na mapu.">
   <meta name="description" content="Kontakt na AI studio krapek.ai: info@krapek.ai, Vlněna 5, Brno a Mariánské náměstí 123, Uherské Hradiště.">
   <link rel="canonical" href="https://krapek.ai/kontakt">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://krapek.ai/kontakt">
   <meta property="og:title" content="Kontakt — krapek.ai">
-  <meta property="og:description" content="AI audit a strategie, automatizace procesů, prototyp a nasazení. Srozumitelně a s okamžitou hodnotou.">
+  <meta property="og:description" content="Napište nám, co chcete s AI vyřešit. Domluvíme si nezávaznou konzultaci.">
   <meta property="og:locale" content="cs_CZ">
-  <meta name="twitter:card" content="summary">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"ProfessionalService","name":"krapek.ai","url":"https://krapek.ai/","email":"info@krapek.ai","description":"AI studio, které pomáhá firmám zavádět umělou inteligenci do každodenního provozu: AI audit a strategie, automatizace procesů, prototyp a nasazení.","areaServed":"CZ","knowsLanguage":"cs","address":[{"@type":"PostalAddress","streetAddress":"Vlněna 5","postalCode":"602 00","addressLocality":"Brno","addressCountry":"CZ"},{"@type":"PostalAddress","streetAddress":"Mariánské náměstí 123","postalCode":"686 01","addressLocality":"Uherské Hradiště","addressCountry":"CZ"}],"sameAs":["https://www.cnaip.cz/en/entity/krapek-ai"]}
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
@@ -78,6 +74,13 @@
       background-color: var(--bg-page);
       color: var(--ink);
       overflow-x: clip;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
     }
 
     a {
@@ -85,7 +88,7 @@
       text-decoration: none;
     }
 
-    button, input, textarea {
+    button {
       font-family: inherit;
       color: inherit;
     }
@@ -210,7 +213,7 @@
     .hero {
       position: relative;
       width: 100%;
-      min-height: 698px;
+      min-height: 460px;
       overflow: hidden;
       background: radial-gradient(62% 68% at 50% 0%, var(--bg-tile) 0%, rgba(244, 243, 247, 0) 100%);
     }
@@ -234,8 +237,8 @@
     .hero-content {
       position: relative;
       z-index: 2;
-      padding-top: 173px;
-      padding-bottom: 80px;
+      padding-top: 132px;
+      padding-bottom: 72px;
     }
 
     .hero-title {
@@ -260,10 +263,6 @@
       animation: heroReveal 700ms var(--ease-out) forwards;
     }
 
-    .hero-line-mask:nth-child(1) .hero-line { animation-delay: 0ms; }
-    .hero-line-mask:nth-child(2) .hero-line { animation-delay: 110ms; }
-    .hero-line-mask:nth-child(3) .hero-line { animation-delay: 220ms; }
-
     @keyframes heroReveal {
       to {
         transform: translateY(0);
@@ -272,21 +271,21 @@
 
     .hero-desc {
       margin-top: 22px;
-      max-width: 350px;
+      max-width: 420px;
       font-size: 14px;
       line-height: 20px;
       font-weight: 400;
       color: var(--muted-body);
       opacity: 0;
       transform: translateY(12px);
-      animation: heroFadeUp 500ms var(--ease-out) 500ms forwards;
+      animation: heroFadeUp 500ms var(--ease-out) 260ms forwards;
     }
 
     .hero-cta-wrap {
       margin-top: 32px;
       opacity: 0;
       transform: translateY(12px);
-      animation: heroFadeUp 500ms var(--ease-out) 600ms forwards;
+      animation: heroFadeUp 500ms var(--ease-out) 380ms forwards;
     }
 
     @keyframes heroFadeUp {
@@ -320,36 +319,54 @@
       }
     }
 
-    /* Section Headings */
-    .section-heading {
-      font-size: 40px;
-      line-height: 46px;
-      font-weight: 700;
-      letter-spacing: -1px;
-      color: var(--ink);
+    /* Contact cards section */
+    .contact-cards-section {
+      padding-top: 16px;
+      padding-bottom: 120px;
     }
 
-    /* Benefits */
-    .benefits-section {
-      padding-top: 40px;
-      padding-bottom: 96px;
-    }
-
-    .benefits-grid {
-      margin-top: 64px;
+    .contact-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 16px;
     }
 
-    .benefit-card {
+    .contact-card {
       background-color: var(--bg-soft);
       border-radius: 22px;
-      min-height: 244px;
+      min-height: 268px;
       padding: 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: background-color 200ms ease, transform 600ms var(--ease-out), opacity 600ms var(--ease-out);
+    }
+
+    .contact-card--featured {
+      background-color: var(--bg-page);
+      border: 1px solid var(--line-rule);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.03);
+    }
+
+    .contact-card--featured:hover {
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.06);
+    }
+
+    .contact-card.reveal-pending {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .contact-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .contact-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
     }
 
     .icon-tile {
@@ -370,8 +387,16 @@
       display: block;
     }
 
-    .benefit-text {
-      margin-top: 24px;
+    .card-eyebrow {
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 400;
+      color: var(--muted-label);
+      padding-top: 6px;
+    }
+
+    .contact-card-body {
+      margin-top: 28px;
     }
 
     .card-title {
@@ -382,6 +407,20 @@
       color: var(--ink);
     }
 
+    .contact-value {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--ink);
+      transition: opacity 150ms ease;
+    }
+
+    a.contact-value:hover {
+      opacity: 0.7;
+    }
+
     .card-desc {
       margin-top: 10px;
       font-size: 14px;
@@ -390,53 +429,12 @@
       color: var(--muted-body);
     }
 
-    /* Services */
-    .services-section {
-      padding-bottom: 100px;
-    }
-
-    .services-row-wrap {
-      margin-top: 64px;
-    }
-
-    .services-row {
-      display: flex;
-      gap: 16px;
-      width: max-content;
-    }
-
-    .service-card {
-      width: 355px;
-      min-height: 256px;
-      background-color: var(--bg-page);
-      border-radius: 17px;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.03);
-      padding: 32px 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex-shrink: 0;
-      transition: box-shadow 200ms ease, transform 600ms var(--ease-out), opacity 600ms var(--ease-out);
-    }
-
-    .service-card:hover {
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.06);
-    }
-
-    .service-card.reveal-pending {
-      opacity: 0;
-      transform: translateX(24px);
-    }
-
-    .service-card.is-visible {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    .service-card-footer {
-      margin-top: 36px;
+    .contact-card-footer {
+      margin-top: 28px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .arrow-capsule {
@@ -462,7 +460,7 @@
       transition: transform 200ms ease;
     }
 
-    .service-card:hover .arrow-circle {
+    .contact-card:hover .arrow-circle {
       transform: translateX(4px);
     }
 
@@ -470,461 +468,6 @@
       width: 14px;
       height: 14px;
       display: block;
-    }
-
-    /* Use cases strip */
-    .use-cases-strip {
-      margin-top: 24px;
-      border-top: 1px solid var(--line-rule);
-      background-color: var(--bg-soft);
-      padding: 32px 48px;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px 24px;
-      border-radius: 0 0 20px 20px;
-    }
-
-    .use-cases-label {
-      font-size: 18px;
-      line-height: 22px;
-      font-weight: 400;
-      color: var(--ink);
-      white-space: nowrap;
-    }
-
-    .use-case-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 20px;
-      border-radius: 30px;
-      font-size: 18px;
-      line-height: 22px;
-      font-weight: 400;
-      color: var(--ink);
-      white-space: nowrap;
-    }
-
-    .use-case-pill--filled {
-      background-color: var(--lime-pill);
-    }
-
-    .use-case-pill--outline {
-      background-color: transparent;
-      border: 1px solid var(--line-dash);
-    }
-
-    /* Process */
-    .process-section {
-      padding-top: 90px;
-      padding-bottom: 100px;
-    }
-
-    .process-panel {
-      background-color: var(--bg-soft);
-      border-radius: 24px;
-      padding: 48px;
-    }
-
-    .process-steps {
-      margin-top: 64px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .step-row {
-      background-color: var(--bg-page);
-      border-radius: 20px;
-      min-height: 210px;
-      padding: 24px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .step-left {
-      flex: 1;
-      min-width: 0;
-      padding-left: 8px;
-    }
-
-    .step-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .step-num {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid var(--line-step);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      line-height: 14px;
-      font-weight: 400;
-      color: var(--ink);
-      flex-shrink: 0;
-    }
-
-    .step-copy {
-      margin-top: 10px;
-      margin-left: 48px;
-      max-width: 460px;
-      font-size: 14px;
-      line-height: 18px;
-      font-weight: 400;
-      color: var(--muted-body);
-    }
-
-    .step-right {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-shrink: 0;
-    }
-
-    .step-square {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background-color: var(--lime-square);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: opacity 350ms ease 550ms, transform 350ms var(--ease-out) 550ms;
-    }
-
-    .step-square-inner {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background-color: var(--ink-white);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 14px;
-      line-height: 1;
-      color: var(--ink);
-    }
-
-    .step-drawing {
-      width: 220px;
-      height: 210px;
-      display: block;
-      flex-shrink: 0;
-    }
-
-    .step-drawing .ring {
-      fill: none;
-      stroke: var(--line-ring);
-      stroke-width: 1;
-      stroke-dasharray: 650;
-      stroke-dashoffset: 0;
-      transition: stroke-dashoffset 800ms var(--ease-out);
-    }
-
-    .step-drawing .solid-part {
-      transition: opacity 350ms ease 550ms, transform 350ms var(--ease-out) 550ms;
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-
-    .step-row.reveal-pending .step-drawing .ring {
-      stroke-dashoffset: 650;
-    }
-
-    .step-row.reveal-pending .step-drawing .solid-part,
-    .step-row.reveal-pending .step-square {
-      opacity: 0;
-      transform: scale(0.85);
-    }
-
-    /* Mission band */
-    .mission-band {
-      width: 100%;
-      background-color: var(--bg-mission);
-      padding-top: 190px;
-      padding-bottom: 195px;
-      text-align: center;
-    }
-
-    .mission-diagram-wrap {
-      width: 100%;
-      max-width: 550px;
-      margin: 0 auto 90px;
-      transition: transform 900ms var(--ease-out), opacity 900ms var(--ease-out);
-    }
-
-    .mission-diagram-wrap.reveal-pending {
-      transform: scale(0.94);
-      opacity: 0.4;
-    }
-
-    .mission-diagram-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .mission-arm {
-      stroke: var(--ink-white);
-      stroke-width: 1.5;
-      stroke-dasharray: 240;
-      stroke-dashoffset: 0;
-      transition: stroke-dashoffset 550ms var(--ease-out);
-    }
-
-    .mission-diagram-wrap.reveal-pending .mission-arm {
-      stroke-dashoffset: 240;
-    }
-
-    .mission-node {
-      transition: opacity 350ms ease, transform 350ms var(--ease-out);
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-
-    .mission-diagram-wrap.reveal-pending .mission-node {
-      opacity: 0;
-      transform: scale(0.8);
-    }
-
-    .mission-statement {
-      max-width: 840px;
-      margin: 0 auto;
-      font-size: 48px;
-      line-height: 53px;
-      font-weight: 700;
-      letter-spacing: -1.6px;
-      color: var(--ink);
-    }
-
-    .mission-cta {
-      margin-top: 25px;
-    }
-
-    /* FAQ */
-    .faq-section {
-      padding-top: 120px;
-      padding-bottom: 100px;
-    }
-
-    .faq-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 70px;
-      align-items: start;
-    }
-
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: opacity 400ms ease;
-    }
-
-    .faq-list.reveal-pending {
-      opacity: 0;
-    }
-
-    .faq-item {
-      background-color: var(--bg-soft);
-      border-radius: 20px;
-      overflow: hidden;
-    }
-
-    .faq-trigger {
-      width: 100%;
-      background: transparent;
-      border: none;
-      padding: 17px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .faq-question {
-      font-size: 14px;
-      line-height: 20px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .faq-plus {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background-color: var(--lime-plus);
-      color: var(--ink-white);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: transform 200ms ease;
-    }
-
-    .faq-plus svg {
-      width: 12px;
-      height: 12px;
-      display: block;
-    }
-
-    .faq-item.is-open .faq-plus {
-      transform: rotate(90deg);
-    }
-
-    .faq-panel {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 250ms ease-in-out;
-    }
-
-    .faq-item.is-open .faq-panel {
-      grid-template-rows: 1fr;
-    }
-
-    .faq-panel-inner {
-      overflow: hidden;
-    }
-
-    .faq-answer {
-      padding: 0 20px 18px;
-      font-size: 14px;
-      line-height: 20px;
-      font-weight: 400;
-      color: var(--muted-faq);
-    }
-
-    /* Contact */
-    .contact-section {
-      padding-top: 190px;
-      padding-bottom: 190px;
-      text-align: center;
-    }
-
-    .contact-sub {
-      margin-top: 16px;
-      font-size: 14px;
-      line-height: 20px;
-      font-weight: 400;
-      color: var(--muted-body);
-    }
-
-    .contact-form-card {
-      width: 100%;
-      max-width: 480px;
-      margin: 40px auto 0;
-      background-color: var(--bg-page);
-      border: 1px solid var(--line-rule);
-      border-radius: 0 0 20px 20px;
-      padding: 24px 32px 32px;
-      text-align: left;
-    }
-
-    .form-heading {
-      font-size: 20px;
-      line-height: 25px;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .contact-form {
-      margin-top: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .field-wrap {
-      position: relative;
-      width: 100%;
-    }
-
-    .field-input {
-      width: 100%;
-      height: 38px;
-      background-color: var(--bg-input);
-      border: 1px solid transparent;
-      border-radius: 8px;
-      padding: 0 14px;
-      font-size: 12px;
-      line-height: 16px;
-      color: var(--ink);
-      outline: none;
-      transition: border-color 150ms ease;
-    }
-
-    .field-input--email {
-      padding-right: 38px;
-    }
-
-    .field-input::placeholder,
-    .field-textarea::placeholder {
-      color: var(--muted-label);
-    }
-
-    .field-input:focus,
-    .field-textarea:focus {
-      border-color: var(--line-dash);
-    }
-
-    .field-at-badge {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background-color: #d9d9de;
-      color: var(--ink-white);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
-
-    .field-at-badge svg {
-      width: 12px;
-      height: 12px;
-      display: block;
-    }
-
-    .field-textarea {
-      width: 100%;
-      height: 105px;
-      background-color: var(--bg-input);
-      border: 1px solid transparent;
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 12px;
-      line-height: 16px;
-      color: var(--ink);
-      resize: vertical;
-      outline: none;
-      transition: border-color 150ms ease;
-    }
-
-    .form-submit {
-      width: 100%;
-      height: 38px;
-    }
-
-    .form-status {
-      font-size: 12px;
-      line-height: 16px;
-      color: var(--ink);
-      min-height: 16px;
     }
 
     /* Footer */
@@ -1057,6 +600,12 @@
       }
     }
 
+    @media (max-width: 860px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 700px) {
       .container {
         padding-left: 20px;
@@ -1068,11 +617,12 @@
       }
 
       .hero {
-        min-height: 580px;
+        min-height: 360px;
       }
 
       .hero-content {
-        padding-top: 110px;
+        padding-top: 96px;
+        padding-bottom: 56px;
       }
 
       .hero-title {
@@ -1090,112 +640,8 @@
         right: -180px;
       }
 
-      .section-heading {
-        font-size: 32px;
-        line-height: 38px;
-      }
-
-      .benefits-grid {
-        grid-template-columns: 1fr;
-        margin-top: 40px;
-      }
-
-      .services-row {
-        flex-direction: column;
-        width: 100%;
-      }
-
-      .service-card {
-        width: 100%;
-      }
-
-      .use-cases-strip {
-        padding: 24px 20px;
-        gap: 12px;
-      }
-
-      .use-cases-label,
-      .use-case-pill {
-        font-size: 14px;
-        line-height: 18px;
-      }
-
-      .use-case-pill {
-        padding: 8px 14px;
-      }
-
-      .process-panel {
-        padding: 28px 20px;
-      }
-
-      .process-steps {
-        margin-top: 40px;
-      }
-
-      .step-row {
-        min-height: auto;
-        padding: 20px;
-        align-items: flex-start;
-      }
-
-      .step-left {
-        padding-left: 0;
-      }
-
-      .step-copy {
-        margin-left: 0;
-        margin-top: 12px;
-      }
-
-      .step-drawing {
-        display: none;
-      }
-
-      .step-square {
-        width: 28px;
-        height: 28px;
-        border-radius: 8px;
-      }
-
-      .step-square-inner {
-        width: 18px;
-        height: 18px;
-        font-size: 11px;
-      }
-
-      .mission-band {
-        padding-top: 110px;
-        padding-bottom: 110px;
-      }
-
-      .mission-diagram-wrap {
-        max-width: 360px;
-        margin-bottom: 56px;
-      }
-
-      .mission-statement {
-        font-size: 32px;
-        line-height: 38px;
-        letter-spacing: -1px;
-      }
-
-      .faq-section {
-        padding-top: 80px;
-        padding-bottom: 80px;
-      }
-
-      .faq-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-      }
-
-      .contact-section {
-        padding-top: 100px;
-        padding-bottom: 100px;
-      }
-
-      .contact-form-card {
-        padding: 24px 20px;
+      .contact-cards-section {
+        padding-bottom: 84px;
       }
 
       .footer-grid {
@@ -1215,14 +661,6 @@
       outline-color: var(--ink-white);
     }
 
-    /* Mobil: nadpis hero se zalamuje přirozeně, bez osamocených slov */
-    @media (max-width: 700px) {
-      .hero-line-mask,
-      .hero-line {
-        display: inline;
-      }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1232,17 +670,9 @@
       .hero-line,
       .hero-desc,
       .hero-cta-wrap,
-      .service-card.reveal-pending,
-      .step-row.reveal-pending .step-drawing .ring,
-      .step-row.reveal-pending .step-drawing .solid-part,
-      .step-row.reveal-pending .step-square,
-      .mission-diagram-wrap.reveal-pending,
-      .mission-diagram-wrap.reveal-pending .mission-arm,
-      .mission-diagram-wrap.reveal-pending .mission-node,
-      .faq-list.reveal-pending {
+      .contact-card.reveal-pending {
         opacity: 1 !important;
         transform: none !important;
-        stroke-dashoffset: 0 !important;
       }
     }
   </style>
@@ -1267,27 +697,164 @@
         <a href="/#faq" class="nav-link">Časté dotazy</a>
       </nav>
 
-      <a href="/kontakt" class="btn-dark btn-dark--sm">Kontakt</a>
+      <a href="/kontakt" class="btn-dark btn-dark--sm" aria-current="page">Kontakt</a>
     </div>
   </header>
 
   <main>
-    <section class="contact-section" id="kontakt">
+    <!-- Hero -->
+    <section class="hero" id="kontakt">
+      <div class="hero-flow-wrap" aria-hidden="true">
+        <svg class="hero-flow-svg" viewBox="0 0 800 580" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <mask id="heroFlowMask">
+              <path class="flow-mask-path" style="animation-delay: 0ms" d="M 120 70 L 120 260 C 120 340, 20 370, 20 450 L 20 580"/>
+              <path class="flow-mask-path" style="animation-delay: 60ms" d="M 160 70 L 160 260 C 160 340, 75 370, 75 450 L 75 580"/>
+              <path class="flow-mask-path" style="animation-delay: 120ms" d="M 200 70 L 200 260 C 200 340, 130 370, 130 450 L 130 580"/>
+              <path class="flow-mask-path" style="animation-delay: 180ms" d="M 240 70 L 240 260 C 240 340, 185 370, 185 450 L 185 580"/>
+              <path class="flow-mask-path" style="animation-delay: 240ms" d="M 280 70 L 280 260 C 280 340, 240 370, 240 450 L 240 580"/>
+              <path class="flow-mask-path" style="animation-delay: 300ms" d="M 320 70 L 320 260 C 320 340, 295 370, 295 450 L 295 580"/>
+              <path class="flow-mask-path" style="animation-delay: 360ms" d="M 360 70 L 360 260 C 360 340, 350 370, 350 450 L 350 580"/>
+              <path class="flow-mask-path" style="animation-delay: 420ms" d="M 400 70 L 400 260 C 400 340, 405 370, 405 450 L 405 580"/>
+              <path class="flow-mask-path" style="animation-delay: 480ms" d="M 440 70 L 440 260 C 440 340, 460 370, 460 450 L 460 580"/>
+              <path class="flow-mask-path" style="animation-delay: 540ms" d="M 480 70 L 480 260 C 480 340, 515 370, 515 450 L 515 580"/>
+              <path class="flow-mask-path" style="animation-delay: 600ms" d="M 520 70 L 520 260 C 520 340, 570 370, 570 450 L 570 580"/>
+              <path class="flow-mask-path" style="animation-delay: 660ms" d="M 560 70 L 560 260 C 560 340, 625 370, 625 450 L 625 580"/>
+              <path class="flow-mask-path" style="animation-delay: 720ms" d="M 600 70 L 600 260 C 600 340, 680 370, 680 450 L 680 580"/>
+              <path class="flow-mask-path" style="animation-delay: 780ms" d="M 640 70 L 640 260 C 640 340, 735 370, 735 450 L 735 580"/>
+              <path class="flow-mask-path" style="animation-delay: 840ms" d="M 680 70 L 680 260 C 680 340, 790 370, 790 450 L 790 580"/>
+            </mask>
+          </defs>
+          <g mask="url(#heroFlowMask)">
+            <path class="flow-path" d="M 120 70 L 120 260 C 120 340, 20 370, 20 450 L 20 580"/>
+            <path class="flow-path" d="M 160 70 L 160 260 C 160 340, 75 370, 75 450 L 75 580"/>
+            <path class="flow-path" d="M 200 70 L 200 260 C 200 340, 130 370, 130 450 L 130 580"/>
+            <path class="flow-path" d="M 240 70 L 240 260 C 240 340, 185 370, 185 450 L 185 580"/>
+            <path class="flow-path" d="M 280 70 L 280 260 C 280 340, 240 370, 240 450 L 240 580"/>
+            <path class="flow-path" d="M 320 70 L 320 260 C 320 340, 295 370, 295 450 L 295 580"/>
+            <path class="flow-path" d="M 360 70 L 360 260 C 360 340, 350 370, 350 450 L 350 580"/>
+            <path class="flow-path" d="M 400 70 L 400 260 C 400 340, 405 370, 405 450 L 405 580"/>
+            <path class="flow-path" d="M 440 70 L 440 260 C 440 340, 460 370, 460 450 L 460 580"/>
+            <path class="flow-path" d="M 480 70 L 480 260 C 480 340, 515 370, 515 450 L 515 580"/>
+            <path class="flow-path" d="M 520 70 L 520 260 C 520 340, 570 370, 570 450 L 570 580"/>
+            <path class="flow-path" d="M 560 70 L 560 260 C 560 340, 625 370, 625 450 L 625 580"/>
+            <path class="flow-path" d="M 600 70 L 600 260 C 600 340, 680 370, 680 450 L 680 580"/>
+            <path class="flow-path" d="M 640 70 L 640 260 C 640 340, 735 370, 735 450 L 735 580"/>
+            <path class="flow-path" d="M 680 70 L 680 260 C 680 340, 790 370, 790 450 L 790 580"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="container hero-content">
+        <h1 class="hero-title">
+          <span class="hero-line-mask"><span class="hero-line">Kontakt</span></span>
+        </h1>
+        <p class="hero-desc">
+          Napište nám, co chcete s AI vyřešit. Domluvíme si nezávaznou konzultaci.
+        </p>
+        <div class="hero-cta-wrap">
+          <a href="mailto:info@krapek.ai" class="btn-dark">Napsat na info@krapek.ai</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Cards -->
+    <section class="contact-cards-section" aria-label="Kontaktní údaje">
       <div class="container">
-        <h1 class="section-heading">Kontakt</h1>
-        <p class="contact-sub">Napište nám, co chcete s AI vyřešit. Domluvíme si nezávaznou konzultaci.</p>
+        <div class="contact-grid">
+          <!-- Email -->
+          <article class="contact-card contact-card--featured" style="transition-delay: 0ms;">
+            <div>
+              <div class="contact-card-top">
+                <div class="icon-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                    <polyline points="3 7 12 13 21 7"></polyline>
+                  </svg>
+                </div>
+                <span class="card-eyebrow">E-mail</span>
+              </div>
 
-        <div class="contact-form-card">
-          <h2 class="form-heading">E-mail</h2>
-          <div class="contact-form">
-            <a href="mailto:info@krapek.ai" class="btn-dark form-submit">Napsat na info@krapek.ai</a>
-          </div>
+              <div class="contact-card-body">
+                <h2 class="card-title">Napište nám</h2>
+                <a href="mailto:info@krapek.ai" class="contact-value">info@krapek.ai</a>
+                <p class="card-desc">Nejrychlejší cesta k domluvení nezávazné konzultace.</p>
+              </div>
+            </div>
 
-          <h2 class="form-heading" style="margin-top: 32px;">Kde nás najdete</h2>
-          <div class="contact-form">
-            <p class="contact-sub" style="margin-top: 0;">Vlněna 5, 602 00 Brno</p>
-            <p class="contact-sub" style="margin-top: 0;">Mariánské náměstí 123, 686 01 Uherské Hradiště</p>
-          </div>
+            <div class="contact-card-footer">
+              <a href="mailto:info@krapek.ai" class="arrow-capsule" aria-label="Napsat e-mail na info@krapek.ai">
+                <span class="arrow-circle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="13 6 19 12 13 18"></polyline>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Brno -->
+          <article class="contact-card" style="transition-delay: 90ms;">
+            <div>
+              <div class="contact-card-top">
+                <div class="icon-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"></path>
+                    <circle cx="12" cy="11" r="2.5"></circle>
+                  </svg>
+                </div>
+                <span class="card-eyebrow">Adresa</span>
+              </div>
+
+              <div class="contact-card-body">
+                <h2 class="card-title">Brno</h2>
+                <p class="contact-value">Vlněna 5, 602 00 Brno</p>
+              </div>
+            </div>
+
+            <div class="contact-card-footer">
+              <a href="https://maps.google.com/?q=Vln%C4%9Bna+5,+602+00+Brno" target="_blank" rel="noopener noreferrer" class="arrow-capsule" aria-label="Zobrazit adresu Vlněna 5, Brno na mapě">
+                <span class="arrow-circle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="13 6 19 12 13 18"></polyline>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Uherské Hradiště -->
+          <article class="contact-card" style="transition-delay: 180ms;">
+            <div>
+              <div class="contact-card-top">
+                <div class="icon-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"></path>
+                    <circle cx="12" cy="11" r="2.5"></circle>
+                  </svg>
+                </div>
+                <span class="card-eyebrow">Adresa</span>
+              </div>
+
+              <div class="contact-card-body">
+                <h2 class="card-title">Uherské Hradiště</h2>
+                <p class="contact-value">Mariánské náměstí 123, 686 01 Uherské Hradiště</p>
+              </div>
+            </div>
+
+            <div class="contact-card-footer">
+              <a href="https://maps.google.com/?q=Mari%C3%A1nsk%C3%A9+n%C3%A1m%C4%9Bst%C3%AD+123,+686+01+Uhersk%C3%A9+Hradi%C5%A1t%C4%9B" target="_blank" rel="noopener noreferrer" class="arrow-capsule" aria-label="Zobrazit adresu Mariánské náměstí 123, Uherské Hradiště na mapě">
+                <span class="arrow-circle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="13 6 19 12 13 18"></polyline>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1363,19 +930,9 @@
   <script>
     (function () {
       const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      // Scroll reveals
       if (!reducedMotion && 'IntersectionObserver' in window) {
-        const serviceCards = document.querySelectorAll('.service-card');
-        const stepRows = document.querySelectorAll('[data-reveal="step"]');
-        const missionWrap = document.querySelector('[data-reveal="mission"]');
-        const faqList = document.querySelector('[data-reveal="faq"]');
-
-        const targets = [];
-        serviceCards.forEach((el) => { el.classList.add('reveal-pending'); targets.push(el); });
-        stepRows.forEach((el) => { el.classList.add('reveal-pending'); targets.push(el); });
-        if (missionWrap) { missionWrap.classList.add('reveal-pending'); targets.push(missionWrap); }
-        if (faqList) { faqList.classList.add('reveal-pending'); targets.push(faqList); }
+        const cards = document.querySelectorAll('.contact-card');
+        cards.forEach((el) => el.classList.add('reveal-pending'));
 
         const observer = new IntersectionObserver((entries, obs) => {
           entries.forEach((entry) => {
@@ -1385,22 +942,10 @@
               obs.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
 
-        targets.forEach((el) => observer.observe(el));
+        cards.forEach((el) => observer.observe(el));
       }
-
-      // FAQ accordion
-      const faqItems = document.querySelectorAll('.faq-item');
-      faqItems.forEach((item) => {
-        const trigger = item.querySelector('.faq-trigger');
-        if (!trigger) return;
-        trigger.addEventListener('click', () => {
-          const isOpen = item.classList.toggle('is-open');
-          trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        });
-      });
-
     })();
   </script>
 </body>
