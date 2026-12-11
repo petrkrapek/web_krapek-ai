@@ -12,11 +12,6 @@
     { "pattern": "krapek.ai", "custom_domain": true },
     { "pattern": "www.krapek.ai", "custom_domain": true }
   ],
-  // Odesílání e-mailů z formuláře (Cloudflare Email Service).
-  // Doména krapek.ai musí mít zapnuté Email Sending: npx wrangler email sending enable krapek.ai
-  "send_email": [
-    { "name": "EMAIL", "allowed_destination_addresses": ["info@krapek.ai"] }
-  ],
   "observability": {
     "enabled": true,
     "traces": { "enabled": true }

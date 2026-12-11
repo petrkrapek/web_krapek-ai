@@ -38,23 +38,22 @@ test('unknown path redirects home', async () => {
   assert.equal(new URL(r.headers.get('location')).pathname, '/');
 });
 
-test('contact: invalid input → 400', async () => {
-  const r = await fetch(BASE + '/api/kontakt', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'A', email: 'x', message: 'm' }) });
-  assert.equal(r.status, 400);
-});
-
-test('contact: honeypot → ok without sending', async () => {
-  const r = await fetch(BASE + '/api/kontakt', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'A', email: 'a@b.cz', message: 'm', web: 'spam' }) });
+test('contact page', async () => {
+  const r = await get('/kontakt');
   assert.equal(r.status, 200);
+  const t = await r.text();
+  assert.match(t, /<h1 class="section-heading">Kontakt<\/h1>/);
+  assert.match(t, /mailto:info@krapek\.ai/);
+  assert.doesNotMatch(t, /<form/);
 });
 
-test('contact: valid → ok (local simulated send)', async () => {
-  const r = await fetch(BASE + '/api/kontakt', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: 'Test', email: 'test@example.com', message: 'Ahoj' }) });
-  const d = await r.json();
-  assert.equal(r.status, 200, JSON.stringify(d));
-  assert.equal(d.ok, true);
+test('home has no form and links to /kontakt', async () => {
+  const t = await (await get('/')).text();
+  assert.doesNotMatch(t, /<form|contactForm|\/api\/kontakt/);
+  assert.match(t, /href="\/kontakt"/);
 });
 
-test('GET /api/kontakt → 405', async () => {
-  assert.equal((await get('/api/kontakt')).status, 405);
+test('old form endpoint is gone', async () => {
+  const r = await fetch(BASE + '/api/kontakt', { method: 'POST', body: '{}' });
+  assert.notEqual(r.status, 200);
 });

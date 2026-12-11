@@ -7,18 +7,19 @@ Statický web AI studia krapek.ai na Cloudflare Workers (stejný princip jako we
 | `krapek.ai` | web |
 | `www.krapek.ai` | 301 na `krapek.ai` |
 | `krapek.ai/cokoli-neexistujiciho` | 301 na úvod |
-| `POST /api/kontakt` | kontaktní formulář → e-mail na info@krapek.ai |
+| `krapek.ai/kontakt` | kontaktní stránka (e-mail a adresy) |
 
 ## Co kde je
 
 ```
-public/index.html   stránka (design Juice) – texty se upravují přímo tady
+public/index.html   hlavní stránka (design Juice) – texty se upravují přímo tady
+public/kontakt.html kontaktní stránka ve stejném vzhledu
 public/robots.txt   pravidla pro roboty + Content-Signal
 public/sitemap.xml  mapa webu
 public/llms.txt     stručný faktický profil pro AI vyhledávače
 public/favicon.svg  ikona (logo ze stránky)
-src/worker.js       přesměrování www, formulář, hlavičky
-wrangler.jsonc      konfigurace (Worker web-krapek-ai, domény, e-mail)
+src/worker.js       přesměrování www, hlavičky
+wrangler.jsonc      konfigurace (Worker web-krapek-ai, domény)
 test/               testy (spustí lokální wrangler dev)
 ```
 
@@ -26,8 +27,8 @@ test/               testy (spustí lokální wrangler dev)
 
 ```bash
 npm install
-npm run dev      # lokální náhled na http://localhost:8787 (formulář e-mail jen simuluje)
-npm test         # 7 testů: stránka, SEO soubory, přesměrování, formulář
+npm run dev      # lokální náhled na http://localhost:8787
+npm test         # testy: stránky, SEO soubory, přesměrování
 npm run deploy   # nasadí Worker web-krapek-ai
 ```
 
@@ -40,20 +41,6 @@ npm run deploy   # nasadí Worker web-krapek-ai
 3. Od té chvíle stačí `git push` do hlavní větve.
 
 Doména `krapek.ai` musí být v Cloudflare jako zóna. Vlastní domény (`krapek.ai`, `www.krapek.ai`) si Worker založí sám podle `routes` – pokud na nich už visí jiné DNS záznamy (A/CNAME), nejdřív je smaž.
-
-## Kontaktní formulář (Cloudflare Email Service)
-
-Formulář posílá e-mail z adresy `web@krapek.ai` na `info@krapek.ai`, odpověď jde rovnou tazateli (Reply-To).
-
-Jednorázově zapni odesílání pro doménu:
-
-```bash
-npx wrangler email sending enable krapek.ai
-```
-
-nebo v Cloudflare → Compute → Email Service → Email Sending → Onboard domain. Cloudflare přidá DNS záznamy (SPF/DKIM). Na stávající MX záznamy (příjem pošty na info@krapek.ai) to nemá vliv.
-
-Dokud odesílání nebude aktivní, formulář návštěvníkovi otevře jeho e-mailový program s předvyplněnou zprávou na info@krapek.ai, takže se žádný dotaz neztratí.
 
 ## Zkontroluj v administraci Cloudflare
 

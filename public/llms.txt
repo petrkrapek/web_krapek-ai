@@ -24,3 +24,4 @@ AI agenti, chatboti a voiceboti, Custom GPTs, OpenAI API, RAG a vektorové datab
 - Vlněna 5, 602 00 Brno
 - Mariánské náměstí 123, 686 01 Uherské Hradiště
 - Web: https://krapek.ai/
+- Kontaktní stránka: https://krapek.ai/kontakt

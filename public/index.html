@@ -1253,7 +1253,7 @@
         <a href="#faq" class="nav-link">FAQ</a>
       </nav>
 
-      <a href="#kontakt" class="btn-dark btn-dark--sm">Kontakt</a>
+      <a href="/kontakt" class="btn-dark btn-dark--sm">Kontakt</a>
     </div>
   </header>
 
@@ -1311,7 +1311,7 @@
           Pomáháme firmám i jednotlivcům efektivně nastavit AI technologie a automatizovat každodenní procesy. Získejte více času pro to, co je opravdu důležité.
         </p>
         <div class="hero-cta-wrap">
-          <a href="#kontakt" class="btn-dark">Nezávazná konzultace</a>
+          <a href="/kontakt" class="btn-dark">Nezávazná konzultace</a>
         </div>
       </div>
     </section>
@@ -1379,7 +1379,7 @@
                 <p class="card-desc">Provedeme vás analýzou vašeho byznysu a identifikujeme místa, kde AI nejvíc pomůže.</p>
               </div>
               <div class="service-card-footer">
-                <a href="#kontakt" class="arrow-capsule" aria-label="Více o AI auditu a strategii">
+                <a href="/kontakt" class="arrow-capsule" aria-label="Více o AI auditu a strategii">
                   <span class="arrow-circle">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -1396,7 +1396,7 @@
                 <p class="card-desc">Nastavíme AI workflow pro e-maily, reporting, nabídky nebo interní procesy.</p>
               </div>
               <div class="service-card-footer">
-                <a href="#kontakt" class="arrow-capsule" aria-label="Více o automatizaci procesů">
+                <a href="/kontakt" class="arrow-capsule" aria-label="Více o automatizaci procesů">
                   <span class="arrow-circle">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -1413,7 +1413,7 @@
                 <p class="card-desc">Vytvoříme funkční AI řešení a pomůžeme ho zaintegrovat do vašeho každodenního provozu.</p>
               </div>
               <div class="service-card-footer">
-                <a href="#kontakt" class="arrow-capsule" aria-label="Více o prototypu a nasazení">
+                <a href="/kontakt" class="arrow-capsule" aria-label="Více o prototypu a nasazení">
                   <span class="arrow-circle">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -1579,7 +1579,7 @@
         </h2>
 
         <div class="mission-cta">
-          <a href="#kontakt" class="btn-dark">Chci se dozvědět více</a>
+          <a href="/kontakt" class="btn-dark">Chci se dozvědět více</a>
         </div>
       </div>
     </section>
@@ -1697,41 +1697,6 @@
       </div>
     </section>
 
-    <!-- Contact -->
-    <section class="contact-section" id="kontakt">
-      <div class="container">
-        <h2 class="section-heading">Spojte se s námi</h2>
-        <p class="contact-sub">Vyplňte formulář a my se ozveme co nejdříve.</p>
-
-        <div class="contact-form-card">
-          <h3 class="form-heading">Chci se dozvědět více o AI ve<br>vašem byznysu</h3>
-
-          <form class="contact-form" id="contactForm" action="/api/kontakt" method="post" novalidate>
-            <input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
-            <div class="field-wrap">
-              <input type="text" name="name" class="field-input" placeholder="Jméno" required aria-label="Jméno">
-            </div>
-
-            <div class="field-wrap">
-              <input type="email" name="email" class="field-input field-input--email" placeholder="E-mail" required aria-label="E-mail">
-              <span class="field-at-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="4"></circle>
-                  <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path>
-                </svg>
-              </span>
-            </div>
-
-            <div class="field-wrap">
-              <textarea name="message" class="field-textarea" placeholder="Zde napište zprávu..." required aria-label="Zpráva"></textarea>
-            </div>
-
-            <button type="submit" class="btn-dark form-submit">Odeslat dotaz</button>
-            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- Footer -->
@@ -1760,7 +1725,7 @@
             <a href="#sluzby" class="footer-link">Služby</a>
             <a href="#jak-to-funguje" class="footer-link">Jak to funguje</a>
             <a href="#faq" class="footer-link">FAQ</a>
-            <a href="#kontakt" class="footer-link">Kontakt</a>
+            <a href="/kontakt" class="footer-link">Kontakt</a>
           </div>
         </div>
 
@@ -1842,46 +1807,6 @@
         });
       });
 
-      // Contact form
-      const form = document.getElementById('contactForm');
-      const status = document.getElementById('formStatus');
-      if (form && status) {
-        form.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const name = form.elements.name.value.trim();
-          const email = form.elements.email.value.trim();
-          const message = form.elements.message.value.trim();
-
-          if (!name || !email || !message) {
-            status.textContent = 'Vyplňte prosím všechna pole formuláře.';
-            return;
-          }
-          const btn = form.querySelector('button[type="submit"]');
-          if (btn) btn.disabled = true;
-          status.textContent = 'Odesílám…';
-          fetch('/api/kontakt', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name: name, email: email, message: message, web: form.elements.web ? form.elements.web.value : '' })
-          }).then((r) => r.json().catch(() => ({})).then((d) => ({ ok: r.ok, d: d })))
-            .then((res) => {
-              if (res.ok && res.d.ok) {
-                status.textContent = 'Děkujeme za zprávu. Ozveme se vám co nejdříve na ' + email + '.';
-                form.reset();
-              } else if (res.d && res.d.error === 'invalid') {
-                status.textContent = 'Zkontrolujte prosím zadaný e-mail.';
-              } else {
-                throw new Error('send');
-              }
-            })
-            .catch(() => {
-              const body = message + '\n\n' + name + ' (' + email + ')';
-              status.textContent = 'Zprávu se nepodařilo odeslat. Otevírám e-mail, případně pište na info@krapek.ai.';
-              window.location.href = 'mailto:info@krapek.ai?subject=' + encodeURIComponent('Dotaz z webu krapek.ai') + '&body=' + encodeURIComponent(body);
-            })
-            .finally(() => { if (btn) btn.disabled = false; });
-        });
-      }
     })();
   </script>
 </body>
