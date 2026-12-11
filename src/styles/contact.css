@@ -82,11 +82,11 @@ main {
   width: 56px;
   height: 56px;
   border-radius: 20px;
-  background-color: var(--bg-tile);
+  background-color: var(--lime);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--lime-icon);
+  color: var(--ink-white);
   flex-shrink: 0;
 }
 
@@ -154,7 +154,7 @@ a.contact-value:hover {
   height: 32px;
   padding: 3px;
   border-radius: 30px;
-  background-color: var(--lime-capsule);
+  background-color: var(--lime);
 }
 
 .arrow-circle {
