@@ -4,6 +4,7 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-12-11",
   "build": { "command": "npm run build" },
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
