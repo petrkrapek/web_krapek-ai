@@ -36,11 +36,11 @@
   width: 56px;
   height: 56px;
   border-radius: 20px;
-  background-color: var(--bg-tile);
+  background-color: var(--lime);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--ink);
+  color: var(--ink-white);
   flex-shrink: 0;
 }
 
@@ -127,7 +127,7 @@
   height: 32px;
   padding: 3px;
   border-radius: 30px;
-  background-color: var(--lime-capsule);
+  background-color: var(--lime);
 }
 
 .arrow-circle {
@@ -187,7 +187,7 @@
 }
 
 .use-case-pill--filled {
-  background-color: var(--lime-pill);
+  background-color: var(--lime);
 }
 
 .use-case-pill--outline {
@@ -273,7 +273,7 @@
   width: 48px;
   height: 48px;
   border-radius: 12px;
-  background-color: var(--lime-square);
+  background-color: var(--lime);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -444,7 +444,7 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background-color: var(--lime-plus);
+  background-color: var(--lime);
   color: var(--ink-white);
   display: inline-flex;
   align-items: center;

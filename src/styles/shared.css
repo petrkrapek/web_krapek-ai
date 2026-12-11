@@ -20,12 +20,7 @@
   --line-step: #e8e8e8;
   --line-rule: #eeeeee;
 
-  --lime-icon: #d4ea89;
-  --lime-pill: #d4eb86;
-  --lime-capsule: #d5ec83;
-  --lime-square: #d5eb84;
-  --lime-plus: #d5ec85;
-  --lime-node: #e1edb9;
+  --lime: #d5ec85; /* jediná zelená akcentu webu (stejná jako ve FAQ) */
 
   --footer-circle: #222222;
   --footer-line: #333333;
