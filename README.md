@@ -1,6 +1,6 @@
 # krapek.ai – web
 
-Statický web AI studia krapek.ai na Cloudflare Workers (stejný princip jako web-petrkrapek).
+Astro sestavuje stránky do statického HTML. Cloudflare Worker obsluhuje soubory z `dist/`, přesměrování a HTTP hlavičky.
 
 | Adresa | Co se stane |
 |---|---|
@@ -12,35 +12,34 @@ Statický web AI studia krapek.ai na Cloudflare Workers (stejný princip jako we
 ## Co kde je
 
 ```
-public/index.html   hlavní stránka (design Juice) – texty se upravují přímo tady
-public/kontakt.html kontaktní stránka ve stejném vzhledu
-public/robots.txt   pravidla pro roboty + Content-Signal
-public/sitemap.xml  mapa webu
-public/llms.txt     stručný faktický profil pro AI vyhledávače
-public/favicon.svg  ikona (logo ze stránky)
-src/worker.js       přesměrování www, hlavičky
-wrangler.jsonc      konfigurace (Worker web-krapek-ai, domény)
-test/               testy (spustí lokální wrangler dev)
+src/pages/index.astro    obsah hlavní stránky
+src/pages/kontakt.astro  obsah kontaktní stránky
+src/layouts/             HTML dokument a metadata
+src/components/          společná hlavička a patička
+src/styles/              společné styly a styly jednotlivých stránek
+public/                  favicon.svg, robots.txt, llms.txt a sitemap.xml
+src/worker.js            přesměrování a HTTP hlavičky
+wrangler.jsonc           konfigurace Workeru a domén
+test/                    integrační testy přes lokální Worker
 ```
 
-## Příkazy
+## Lokální vývoj
+
+Použij Node.js 24 LTS a npm.
 
 ```bash
-npm install
-npm run dev      # lokální náhled na http://localhost:8787
-npm test         # testy: stránky, SEO soubory, přesměrování
-npm run deploy   # nasadí Worker web-krapek-ai
+npm ci
+npm run dev          # Astro s živým náhledem na http://localhost:4321
+npm run build        # sestaví web do dist/
+npm run dev:worker   # náhled s pravidly Workeru na http://localhost:8787
+npm test             # sestaví web a otestuje ho přes lokální Wrangler
 ```
 
-## Nasazení z gitu (jako u petrkrapek.cz)
+## Nasazení na Cloudflare Workers
 
-1. Na GitHubu vytvoř soukromý repozitář (např. `petrkrapek/web_krapek-ai`) a nahraj do něj tuto složku.
-2. Cloudflare → Workers & Pages → Create → Import a repository → vyber repozitář.
-   - Název Workeru musí být `web-krapek-ai` (stejný jako `name` ve `wrangler.jsonc`).
-   - Deploy command: `npx wrangler deploy`
-3. Od té chvíle stačí `git push` do hlavní větve.
+V nastavení Workers Builds pro hlavní větev ponech deploy command `npx wrangler deploy` a samostatný build command můžeš nechat prázdný. Wrangler spouští `npm run build` podle `wrangler.jsonc` a nasazuje výstup z `dist/`. Pro ruční nasazení slouží `npm run deploy`.
 
-Doména `krapek.ai` musí být v Cloudflare jako zóna. Vlastní domény (`krapek.ai`, `www.krapek.ai`) si Worker založí sám podle `routes` – pokud na nich už visí jiné DNS záznamy (A/CNAME), nejdřív je smaž.
+Worker používá jméno `web-krapek-ai` a vlastní domény `krapek.ai` a `www.krapek.ai` ze stávající konfigurace.
 
 ## Zkontroluj v administraci Cloudflare
 

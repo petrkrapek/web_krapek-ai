@@ -1,0 +1,29 @@
+---
+interface Props {
+  isHome: boolean;
+}
+
+const { isHome } = Astro.props;
+const homePath = isHome ? "" : "/";
+---
+
+<header class="site-header" id="uvod">
+  <div class="container header-inner">
+    <a href={isHome ? "#uvod" : "/"} class="brand" aria-label="krapek.ai domů">
+      <svg class="brand-mark" viewBox="0 0 23 25" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M0 11.5C0 5.14873 5.14873 0 11.5 0C17.8513 0 23 5.14873 23 11.5V13H0V11.5Z" fill="#000000"/>
+        <rect x="10" y="16" width="13" height="9" rx="4.5" fill="#000000"/>
+      </svg>
+      <span class="brand-wordmark">krapek.ai</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Hlavní navigace">
+      <a href={`${homePath}#vyhody`} class="nav-link">Přínosy</a>
+      <a href={`${homePath}#sluzby`} class="nav-link">Služby</a>
+      <a href={`${homePath}#jak-to-funguje`} class="nav-link">Jak to funguje</a>
+      <a href={`${homePath}#faq`} class="nav-link">Časté dotazy</a>
+    </nav>
+
+    <a href="/kontakt" class="btn-dark btn-dark--sm" aria-current={isHome ? undefined : "page"}>Kontakt</a>
+  </div>
+</header>

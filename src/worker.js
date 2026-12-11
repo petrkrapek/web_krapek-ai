@@ -1,4 +1,4 @@
-// krapek.ai – Worker: www → apex, statické soubory z ./public
+// krapek.ai – Worker: www → apex, statické soubory z ./dist
 const CANONICAL_HOST = 'krapek.ai';
 
 export default {

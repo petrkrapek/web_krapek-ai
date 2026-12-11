@@ -1,0 +1,74 @@
+---
+interface Props {
+  isHome: boolean;
+}
+
+const { isHome } = Astro.props;
+const homePath = isHome ? "" : "/";
+---
+
+<footer class="site-footer">
+  <svg class="footer-diag-line" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
+    <line x1="0" y1="360" x2="1440" y2="0" stroke="#333333" stroke-width="1"/>
+  </svg>
+
+  <div class="container footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href={isHome ? "#uvod" : "/"} class="brand" aria-label="krapek.ai domů">
+          <svg class="brand-mark" viewBox="0 0 23 25" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M0 11.5C0 5.14873 5.14873 0 11.5 0C17.8513 0 23 5.14873 23 11.5V13H0V11.5Z" fill="#ffffff"/>
+            <rect x="10" y="16" width="13" height="9" rx="4.5" fill="#ffffff"/>
+          </svg>
+          <span class="brand-wordmark">krapek.ai</span>
+        </a>
+      </div>
+
+      <div>
+        <div class="footer-label">Web</div>
+        <div class="footer-links">
+          <a href={isHome ? "#uvod" : "/"} class="footer-link">Úvod</a>
+          <a href={`${homePath}#vyhody`} class="footer-link">Přínosy</a>
+          <a href={`${homePath}#sluzby`} class="footer-link">Služby</a>
+          <a href={`${homePath}#jak-to-funguje`} class="footer-link">Jak to funguje</a>
+          <a href={`${homePath}#faq`} class="footer-link">Časté dotazy</a>
+          <a href="/kontakt" class="footer-link">Kontakt</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-label">Kontakt</div>
+        <div class="footer-contact-list">
+          <a href="mailto:info@krapek.ai" class="footer-link">info@krapek.ai</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-label">Adresy</div>
+        <div class="footer-address-list">
+          <div class="footer-link">Vlněna 5, 602 00 Brno</div>
+          <div class="footer-link">Mariánské náměstí 123, 686 01 Uherské Hradiště</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-social-row">
+      <span class="footer-label">Sledujte nás</span>
+      <div class="social-circles">
+        <a href="https://www.linkedin.com/in/petrkrapek" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/>
+          </svg>
+        </a>
+        <a href="mailto:info@krapek.ai" class="social-circle" aria-label="E-mail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <polyline points="3 7 12 13 21 7"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <p class="footer-copy">© 2026 krapek.ai. Všechna práva vyhrazena.</p>
+  </div>
+</footer>

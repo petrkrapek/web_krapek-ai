@@ -1,0 +1,464 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import "../styles/home.css";
+---
+
+<SiteLayout
+  path="/"
+  title="krapek.ai — AI studio pro automatizaci a každodenní provoz"
+  description="krapek.ai je AI studio z Brna. Pomáháme firmám i jednotlivcům zavádět AI do každodenního provozu: AI audit a strategie, automatizace procesů, prototyp a nasazení."
+  socialDescription="AI audit a strategie, automatizace procesů, prototyp a nasazení. Srozumitelně a s okamžitou hodnotou."
+  searchSummary="Jednostránkový web AI studia krapek.ai v češtině. Představuje služby AI audit, automatizaci procesů a prototyp s nasazením, postup spolupráce, časté dotazy a odkaz na kontaktní stránku. Světlý minimalistický vzhled s černou typografií a limetkovým akcentem, podobný landing page agentury."
+>
+  <script slot="head" is:inline type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ProfessionalService","name":"krapek.ai","url":"https://krapek.ai/","email":"info@krapek.ai","description":"AI studio, které pomáhá firmám zavádět umělou inteligenci do každodenního provozu: AI audit a strategie, automatizace procesů, prototyp a nasazení.","areaServed":"CZ","knowsLanguage":"cs","address":[{"@type":"PostalAddress","streetAddress":"Vlněna 5","postalCode":"602 00","addressLocality":"Brno","addressCountry":"CZ"},{"@type":"PostalAddress","streetAddress":"Mariánské náměstí 123","postalCode":"686 01","addressLocality":"Uherské Hradiště","addressCountry":"CZ"}],"sameAs":["https://www.cnaip.cz/en/entity/krapek-ai"]}
+  </script>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-flow-wrap" aria-hidden="true">
+      <svg class="hero-flow-svg" viewBox="0 0 800 580" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <mask id="heroFlowMask">
+            <path class="flow-mask-path" style="animation-delay: 0ms" d="M 120 70 L 120 260 C 120 340, 20 370, 20 450 L 20 580"/>
+            <path class="flow-mask-path" style="animation-delay: 60ms" d="M 160 70 L 160 260 C 160 340, 75 370, 75 450 L 75 580"/>
+            <path class="flow-mask-path" style="animation-delay: 120ms" d="M 200 70 L 200 260 C 200 340, 130 370, 130 450 L 130 580"/>
+            <path class="flow-mask-path" style="animation-delay: 180ms" d="M 240 70 L 240 260 C 240 340, 185 370, 185 450 L 185 580"/>
+            <path class="flow-mask-path" style="animation-delay: 240ms" d="M 280 70 L 280 260 C 280 340, 240 370, 240 450 L 240 580"/>
+            <path class="flow-mask-path" style="animation-delay: 300ms" d="M 320 70 L 320 260 C 320 340, 295 370, 295 450 L 295 580"/>
+            <path class="flow-mask-path" style="animation-delay: 360ms" d="M 360 70 L 360 260 C 360 340, 350 370, 350 450 L 350 580"/>
+            <path class="flow-mask-path" style="animation-delay: 420ms" d="M 400 70 L 400 260 C 400 340, 405 370, 405 450 L 405 580"/>
+            <path class="flow-mask-path" style="animation-delay: 480ms" d="M 440 70 L 440 260 C 440 340, 460 370, 460 450 L 460 580"/>
+            <path class="flow-mask-path" style="animation-delay: 540ms" d="M 480 70 L 480 260 C 480 340, 515 370, 515 450 L 515 580"/>
+            <path class="flow-mask-path" style="animation-delay: 600ms" d="M 520 70 L 520 260 C 520 340, 570 370, 570 450 L 570 580"/>
+            <path class="flow-mask-path" style="animation-delay: 660ms" d="M 560 70 L 560 260 C 560 340, 625 370, 625 450 L 625 580"/>
+            <path class="flow-mask-path" style="animation-delay: 720ms" d="M 600 70 L 600 260 C 600 340, 680 370, 680 450 L 680 580"/>
+            <path class="flow-mask-path" style="animation-delay: 780ms" d="M 640 70 L 640 260 C 640 340, 735 370, 735 450 L 735 580"/>
+            <path class="flow-mask-path" style="animation-delay: 840ms" d="M 680 70 L 680 260 C 680 340, 790 370, 790 450 L 790 580"/>
+          </mask>
+        </defs>
+        <g mask="url(#heroFlowMask)">
+          <path class="flow-path" d="M 120 70 L 120 260 C 120 340, 20 370, 20 450 L 20 580"/>
+          <path class="flow-path" d="M 160 70 L 160 260 C 160 340, 75 370, 75 450 L 75 580"/>
+          <path class="flow-path" d="M 200 70 L 200 260 C 200 340, 130 370, 130 450 L 130 580"/>
+          <path class="flow-path" d="M 240 70 L 240 260 C 240 340, 185 370, 185 450 L 185 580"/>
+          <path class="flow-path" d="M 280 70 L 280 260 C 280 340, 240 370, 240 450 L 240 580"/>
+          <path class="flow-path" d="M 320 70 L 320 260 C 320 340, 295 370, 295 450 L 295 580"/>
+          <path class="flow-path" d="M 360 70 L 360 260 C 360 340, 350 370, 350 450 L 350 580"/>
+          <path class="flow-path" d="M 400 70 L 400 260 C 400 340, 405 370, 405 450 L 405 580"/>
+          <path class="flow-path" d="M 440 70 L 440 260 C 440 340, 460 370, 460 450 L 460 580"/>
+          <path class="flow-path" d="M 480 70 L 480 260 C 480 340, 515 370, 515 450 L 515 580"/>
+          <path class="flow-path" d="M 520 70 L 520 260 C 520 340, 570 370, 570 450 L 570 580"/>
+          <path class="flow-path" d="M 560 70 L 560 260 C 560 340, 625 370, 625 450 L 625 580"/>
+          <path class="flow-path" d="M 600 70 L 600 260 C 600 340, 680 370, 680 450 L 680 580"/>
+          <path class="flow-path" d="M 640 70 L 640 260 C 640 340, 735 370, 735 450 L 735 580"/>
+          <path class="flow-path" d="M 680 70 L 680 260 C 680 340, 790 370, 790 450 L 790 580"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="container hero-content">
+      <h1 class="hero-title">
+        <span class="hero-line-mask"><span class="hero-line">Zaměřte se na to, co</span></span>
+        <span class="hero-line-mask"><span class="hero-line">umíte nejlépe. Zbytek</span></span>
+        <span class="hero-line-mask"><span class="hero-line">převezme&nbsp;AI.</span></span>
+      </h1>
+      <p class="hero-desc">
+        Pomáháme firmám i jednotlivcům zavést AI do práce a automatizovat každodenní procesy. Získáte víc času na to, co je opravdu důležité.
+      </p>
+      <div class="hero-cta-wrap">
+        <a href="/kontakt" class="btn-dark">Domluvit konzultaci</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="benefits-section" id="vyhody">
+    <div class="container">
+      <h2 class="section-heading">Co vám AI přinese</h2>
+      <div class="benefits-grid">
+        <article class="benefit-card">
+          <div class="icon-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="8"></circle>
+              <circle cx="12" cy="12" r="3"></circle>
+              <line x1="19" y1="5" x2="14" y2="10"></line>
+              <polyline points="15 5 19 5 19 9"></polyline>
+            </svg>
+          </div>
+          <div class="benefit-text">
+            <h3 class="card-title">Úspora času</h3>
+            <p class="card-desc">Automatizujte opakující se úkoly a uvolněte čas pro strategii a kreativitu.</p>
+          </div>
+        </article>
+
+        <article class="benefit-card">
+          <div class="icon-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="20" x2="20" y2="20"></line>
+              <line x1="7" y1="20" x2="7" y2="14"></line>
+              <line x1="12" y1="20" x2="12" y2="10"></line>
+              <line x1="17" y1="20" x2="17" y2="6"></line>
+            </svg>
+          </div>
+          <div class="benefit-text">
+            <h3 class="card-title">Růst byznysu</h3>
+            <p class="card-desc">Rychleji reagujte na poptávku a zlepšete zkušenost svých klientů.</p>
+          </div>
+        </article>
+
+        <article class="benefit-card">
+          <div class="icon-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 3 5 14 12 14 11 21 19 10 12 10 13 3"></polygon>
+            </svg>
+          </div>
+          <div class="benefit-text">
+            <h3 class="card-title">Rychlejší zpracování</h3>
+            <p class="card-desc">AI zkracuje čas potřebný k vyřízení dotazů, zpracování dat a tvorbě obsahu.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services-section" id="sluzby">
+    <div class="container">
+      <h2 class="section-heading">Co pro vás umíme nastavit</h2>
+
+      <div class="services-row-wrap">
+        <div class="services-row" data-reveal-group="services">
+          <article class="service-card" style="transition-delay: 0ms;">
+            <div>
+              <h3 class="card-title">AI audit a strategie</h3>
+              <p class="card-desc">Projdeme s vámi vaše procesy a najdeme místa, kde AI pomůže nejvíc.</p>
+            </div>
+            <div class="service-card-footer">
+              <a href="/kontakt" class="arrow-capsule" aria-label="Poptat AI audit a strategii">
+                <span class="arrow-circle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="13 6 19 12 13 18"></polyline>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <article class="service-card" style="transition-delay: 90ms;">
+            <div>
+              <h3 class="card-title">Automatizace procesů</h3>
+              <p class="card-desc">Nastavíme AI workflow pro e-maily, reporting, nabídky nebo interní procesy.</p>
+            </div>
+            <div class="service-card-footer">
+              <a href="/kontakt" class="arrow-capsule" aria-label="Poptat automatizaci procesů">
+                <span class="arrow-circle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="13 6 19 12 13 18"></polyline>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <article class="service-card" style="transition-delay: 180ms;">
+            <div>
+              <h3 class="card-title">Prototyp a nasazení</h3>
+              <p class="card-desc">Postavíme funkční AI řešení a zapojíme ho do vašeho každodenního provozu.</p>
+            </div>
+            <div class="service-card-footer">
+              <a href="/kontakt" class="arrow-capsule" aria-label="Poptat prototyp a nasazení">
+                <span class="arrow-circle">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="13 6 19 12 13 18"></polyline>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Use cases strip -->
+      <div class="use-cases-strip">
+        <span class="use-cases-label">Příklady použití:</span>
+        <span class="use-case-pill use-case-pill--filled">Finance a účetnictví</span>
+        <span class="use-case-pill use-case-pill--outline">Příchozí komunikace</span>
+        <span class="use-case-pill use-case-pill--outline">Práce s dokumenty</span>
+        <span class="use-case-pill use-case-pill--outline">Interní znalosti</span>
+        <span class="use-case-pill use-case-pill--outline">Reporting a data</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="process-section" id="jak-to-funguje">
+    <div class="container">
+      <div class="process-panel">
+        <h2 class="section-heading">Jak to funguje</h2>
+
+        <div class="process-steps">
+          <!-- Step 1 -->
+          <div class="step-row" data-reveal="step">
+            <div class="step-left">
+              <div class="step-header">
+                <span class="step-num">1</span>
+                <h3 class="card-title">Analýza a audit</h3>
+              </div>
+              <p class="step-copy">
+                Nejdřív si uděláme přehled o vaší práci a procesech. Zjistíme, kde nejvíc ztrácíte čas a kde AI pomůže nejvíc.
+              </p>
+            </div>
+            <div class="step-right">
+              <div class="step-square" aria-hidden="true">
+                <span class="step-square-inner">×</span>
+              </div>
+              <svg class="step-drawing" viewBox="0 0 220 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <ellipse class="ring" cx="110" cy="105" rx="92" ry="62" transform="rotate(-18 110 105)"/>
+                <ellipse class="ring" cx="110" cy="105" rx="80" ry="54" transform="rotate(-8 110 105)"/>
+                <ellipse class="ring" cx="110" cy="105" rx="68" ry="46" transform="rotate(2 110 105)"/>
+                <ellipse class="ring" cx="110" cy="105" rx="56" ry="38" transform="rotate(12 110 105)"/>
+                <ellipse class="ring" cx="110" cy="105" rx="44" ry="30" transform="rotate(22 110 105)"/>
+                <ellipse class="ring" cx="110" cy="105" rx="32" ry="22" transform="rotate(32 110 105)"/>
+                <circle class="solid-part" cx="110" cy="105" r="18" fill="#f4f3f7" stroke="#dddddd" stroke-width="1"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-row" data-reveal="step">
+            <div class="step-left">
+              <div class="step-header">
+                <span class="step-num">2</span>
+                <h3 class="card-title">Návrh řešení</h3>
+              </div>
+              <p class="step-copy">
+                Navrhneme konkrétní AI workflow nebo nástroj na míru. Probereme technologie, napojení na vaše systémy i to, jak AI zapojit do provozu.
+              </p>
+            </div>
+            <div class="step-right">
+              <div class="step-square" aria-hidden="true">
+                <span class="step-square-inner">×</span>
+              </div>
+              <svg class="step-drawing" viewBox="0 0 220 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <ellipse class="ring" cx="110" cy="105" rx="94" ry="64"/>
+                <ellipse class="ring" cx="110" cy="105" rx="46" ry="74"/>
+                <circle class="solid-part" cx="110" cy="105" r="26" fill="#f4f3f7" stroke="#dddddd" stroke-width="1"/>
+                <path class="solid-part" d="M 88 169 A 22 22 0 0 1 132 169 Z" fill="#f4f3f7" stroke="#dddddd" stroke-width="1"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-row" data-reveal="step">
+            <div class="step-left">
+              <div class="step-header">
+                <span class="step-num">3</span>
+                <h3 class="card-title">Implementace a školení</h3>
+              </div>
+              <p class="step-copy">
+                Řešení nastavíme a propojíme s vašimi systémy. Dostanete návody a podporu, aby vám sloužilo i po předání.
+              </p>
+            </div>
+            <div class="step-right">
+              <div class="step-square" aria-hidden="true">
+                <span class="step-square-inner">×</span>
+              </div>
+              <svg class="step-drawing" viewBox="0 0 220 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle class="ring" cx="110" cy="105" r="76"/>
+                <circle class="solid-part" cx="110" cy="105" r="30" fill="#f4f3f7" stroke="#dddddd" stroke-width="1"/>
+                <circle class="solid-part" cx="110" cy="29" r="7" fill="#f4f3f7" stroke="#dddddd" stroke-width="1"/>
+                <circle class="solid-part" cx="110" cy="181" r="7" fill="#f4f3f7" stroke="#dddddd" stroke-width="1"/>
+                <circle class="solid-part" cx="34" cy="105" r="7" fill="#f4f3f7" stroke="#dddddd" stroke-width="1"/>
+                <circle class="solid-part" cx="186" cy="105" r="7" fill="#f4f3f7" stroke="#dddddd" stroke-width="1"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission band -->
+  <section class="mission-band">
+    <div class="container">
+      <div class="mission-diagram-wrap" data-reveal="mission" role="img" aria-label="Síťový diagram propojení AI nástrojů a firemních procesů">
+        <svg class="mission-diagram-svg" viewBox="0 0 550 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Outer dashed rings -->
+          <circle cx="275" cy="220" r="230" stroke="#cccccc" stroke-width="1" stroke-dasharray="3 6"/>
+          <circle cx="275" cy="220" r="196" stroke="#cccccc" stroke-width="1" stroke-dasharray="3 6"/>
+          <!-- Small dots on dashed rings -->
+          <circle cx="112" cy="108" r="2.5" fill="#cccccc"/>
+          <circle cx="448" cy="120" r="2.5" fill="#cccccc"/>
+          <circle cx="430" cy="360" r="2.5" fill="#cccccc"/>
+          <circle cx="105" cy="335" r="2.5" fill="#cccccc"/>
+
+          <!-- Main white disc 320px -->
+          <circle cx="275" cy="220" r="160" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+
+          <!-- Inner concentric ripple rings -->
+          <ellipse cx="275" cy="220" rx="136" ry="128" transform="rotate(8 275 220)" stroke="#eeeeee" stroke-width="1"/>
+          <ellipse cx="275" cy="220" rx="108" ry="102" transform="rotate(-10 275 220)" stroke="#eeeeee" stroke-width="1"/>
+          <ellipse cx="275" cy="220" rx="80" ry="74" transform="rotate(14 275 220)" stroke="#eeeeee" stroke-width="1"/>
+          <ellipse cx="275" cy="220" rx="52" ry="48" transform="rotate(-8 275 220)" stroke="#eeeeee" stroke-width="1"/>
+
+          <!-- Thin white arms from hub to nodes -->
+          <line class="mission-arm" style="transition-delay: 200ms" x1="275" y1="220" x2="128" y2="132"/>
+          <line class="mission-arm" style="transition-delay: 280ms" x1="275" y1="220" x2="412" y2="112"/>
+          <line class="mission-arm" style="transition-delay: 360ms" x1="275" y1="220" x2="442" y2="255"/>
+          <line class="mission-arm" style="transition-delay: 440ms" x1="275" y1="220" x2="368" y2="362"/>
+          <line class="mission-arm" style="transition-delay: 520ms" x1="275" y1="220" x2="165" y2="352"/>
+          <line class="mission-arm" style="transition-delay: 600ms" x1="275" y1="220" x2="108" y2="248"/>
+          <line class="mission-arm" style="transition-delay: 680ms" x1="275" y1="220" x2="262" y2="62"/>
+
+          <!-- Central white 60px hub -->
+          <circle cx="275" cy="220" r="30" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+
+          <!-- Four solid white circles (56, 44, 44, 36px) -->
+          <circle class="mission-node" style="transition-delay: 420ms" cx="128" cy="132" r="28" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+          <circle class="mission-node" style="transition-delay: 500ms" cx="442" cy="255" r="22" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+          <circle class="mission-node" style="transition-delay: 580ms" cx="165" cy="352" r="22" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+          <circle class="mission-node" style="transition-delay: 660ms" cx="262" cy="62" r="18" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+
+          <!-- Three #e1edb9 lime squares (40, 36, 34px, rx 12) -->
+          <rect class="mission-node" style="transition-delay: 460ms" x="392" y="92" width="40" height="40" rx="12" fill="#e1edb9"/>
+          <rect class="mission-node" style="transition-delay: 540ms" x="350" y="344" width="36" height="36" rx="12" fill="#e1edb9"/>
+          <rect class="mission-node" style="transition-delay: 620ms" x="91" y="231" width="34" height="34" rx="12" fill="#e1edb9"/>
+        </svg>
+      </div>
+
+      <h2 class="mission-statement">
+        Naším cílem je zpřístupnit pokročilé technologie, aby byly srozumitelné a přinášely okamžitou hodnotu.
+      </h2>
+
+      <div class="mission-cta">
+        <a href="/kontakt" class="btn-dark">Domluvit konzultaci</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section" id="faq">
+    <div class="container faq-grid">
+      <div>
+        <h2 class="section-heading">Časté dotazy</h2>
+      </div>
+
+      <div class="faq-list" data-reveal="faq">
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span class="faq-question">Jaké oblasti může AI ve firmě zlepšit?</span>
+            <span class="faq-plus" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p class="faq-answer">Nejčastěji automatizujeme příchozí komunikaci, zpracování dokumentů a faktur, práci s interními znalostmi, tvorbu nabídek, reporting a napojení na CRM.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span class="faq-question">Je AI vhodná i pro malé firmy?</span>
+            <span class="faq-plus" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p class="faq-answer">Ano. Právě startupy, malé a střední firmy i jednotlivci pociťují úsporu času nejrychleji, protože i jedna dobře nastavená automatizace odstraní velkou část rutinní práce.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span class="faq-question">S jakými nástroji pracujete?</span>
+            <span class="faq-plus" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p class="faq-answer">Stavíme AI agenty, chatboty i voiceboty, Custom GPTs a řešení nad vašimi dokumenty (RAG s vektorovými databázemi). Nástroje propojujeme přes OpenAI API, Make.com, Zapier, Airtable, Notion nebo v Pythonu.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span class="faq-question">Dá se AI napojit na naše stávající systémy?</span>
+            <span class="faq-plus" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p class="faq-answer">Ve většině případů ano. E-mail, tabulky, CRM i další běžné nástroje propojíme tak, abyste nemuseli měnit zaběhnutý způsob práce.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span class="faq-question">Co když nejsem technický typ?</span>
+            <span class="faq-plus" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p class="faq-answer">Vše vysvětlujeme lidsky a bez zbytečného žargonu. Řešení nastavíme za vás, předáme srozumitelné návody a v případě zájmu zaškolíme celý tým.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span class="faq-question">Kolik to bude stát?</span>
+            <span class="faq-plus" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p class="faq-answer">Cena záleží na rozsahu projektu. Úvodní konzultace je nezávazná a po krátké analýze dostanete konkrétní návrh s odhadem ceny.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  document.querySelectorAll(".faq-item").forEach((item) => {
+    const trigger = item.querySelector(".faq-trigger");
+    trigger?.addEventListener("click", () => {
+      const isOpen = item.classList.toggle("is-open");
+      trigger.setAttribute("aria-expanded", String(isOpen));
+    });
+  });
+</script>
