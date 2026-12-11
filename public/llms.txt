@@ -12,6 +12,7 @@
 - Práce s dokumenty
 - Interní znalosti
 - Reporting a data
+- Finance a účetnictví
 
 ## Pro koho
 Startupy, malé a střední firmy i jednotlivci.
