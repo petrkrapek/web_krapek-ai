@@ -36,11 +36,11 @@
   width: 56px;
   height: 56px;
   border-radius: 20px;
-  background-color: var(--bg-tile);
+  background-color: var(--lime-plus);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--ink);
+  color: var(--ink-white);
   flex-shrink: 0;
 }
 
