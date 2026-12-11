@@ -40,7 +40,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--lime-icon);
+  color: var(--ink);
   flex-shrink: 0;
 }
 
