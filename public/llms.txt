@@ -1,0 +1,26 @@
+# krapek.ai
+
+> AI studio z Brna, které pomáhá firmám i jednotlivcům zavádět umělou inteligenci do každodenního provozu. Cíl: zpřístupnit pokročilé technologie, aby byly srozumitelné a přinášely okamžitou hodnotu.
+
+## Služby
+- AI audit a strategie: analýza procesů a určení míst, kde AI nejvíc pomůže.
+- Automatizace procesů: AI workflow pro e-maily, reporting, nabídky a interní procesy.
+- Prototyp a nasazení: funkční AI řešení zapojené do každodenního provozu, včetně školení.
+
+## Příklady použití
+- Příchozí komunikace
+- Práce s dokumenty
+- Interní znalosti
+- Reporting a data
+
+## Pro koho
+Startupy, malé a střední firmy i jednotlivci.
+
+## Technologie
+AI agenti, chatboti a voiceboti, Custom GPTs, OpenAI API, RAG a vektorové databáze, Make.com, Zapier, Airtable, Notion, napojení na CRM, Python.
+
+## Kontakt
+- E-mail: info@krapek.ai
+- Vlněna 5, 602 00 Brno
+- Mariánské náměstí 123, 686 01 Uherské Hradiště
+- Web: https://krapek.ai/

@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>krapek.ai — AI studio pro automatizaci a každodenní provoz</title>
+  <meta name="claude:search" content="Jednostránkový web AI studia krapek.ai v češtině. Představuje služby AI audit, automatizaci procesů a prototyp s nasazením, postup spolupráce, časté dotazy a kontaktní formulář. Světlý minimalistický vzhled s černou typografií a limetkovým akcentem, podobný landing page agentury.">
+  <meta name="description" content="krapek.ai je AI studio z Brna. Pomáháme firmám i jednotlivcům zavádět AI do každodenního provozu: AI audit a strategie, automatizace procesů, prototyp a nasazení.">
+  <link rel="canonical" href="https://krapek.ai/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://krapek.ai/">
+  <meta property="og:title" content="krapek.ai — AI studio pro automatizaci a každodenní provoz">
+  <meta property="og:description" content="AI audit a strategie, automatizace procesů, prototyp a nasazení. Srozumitelně a s okamžitou hodnotou.">
+  <meta property="og:locale" content="cs_CZ">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ProfessionalService","name":"krapek.ai","url":"https://krapek.ai/","email":"info@krapek.ai","description":"AI studio, které pomáhá firmám zavádět umělou inteligenci do každodenního provozu: AI audit a strategie, automatizace procesů, prototyp a nasazení.","areaServed":"CZ","knowsLanguage":"cs","address":[{"@type":"PostalAddress","streetAddress":"Vlněna 5","postalCode":"602 00","addressLocality":"Brno","addressCountry":"CZ"},{"@type":"PostalAddress","streetAddress":"Mariánské náměstí 123","postalCode":"686 01","addressLocality":"Uherské Hradiště","addressCountry":"CZ"}],"sameAs":["https://www.cnaip.cz/en/entity/krapek-ai"]}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-soft: #faf9fb;
+      --bg-tile: #f4f3f7;
+      --bg-input: #f6f6f8;
+      --bg-mission: #f3f9e3;
+      --bg-footer: #030303;
+
+      --ink: #080808;
+      --ink-black: #000000;
+      --ink-white: #ffffff;
+      --muted-body: #666666;
+      --muted-faq: #777777;
+      --muted-label: #888888;
+      --muted-copy: #999999;
+
+      --line-ring: #dddddd;
+      --line-dash: #cccccc;
+      --line-dot: #d2d2d2;
+      --line-step: #e8e8e8;
+      --line-rule: #eeeeee;
+
+      --lime-icon: #d4ea89;
+      --lime-pill: #d4eb86;
+      --lime-capsule: #d5ec83;
+      --lime-square: #d5eb84;
+      --lime-plus: #d5ec85;
+      --lime-node: #e1edb9;
+
+      --footer-circle: #222222;
+      --footer-line: #333333;
+
+      --col-width: 1156px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+      color: var(--ink);
+      font-family: 'Arimo', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+      line-height: 20px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--col-width);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Dark pill buttons */
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 42px;
+      padding: 0 20px;
+      background-color: var(--ink);
+      color: var(--ink-white);
+      border: none;
+      border-radius: 30px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: background-color 150ms ease, transform 120ms ease;
+    }
+
+    .btn-dark:hover {
+      background-color: #262626;
+    }
+
+    .btn-dark:active {
+      transform: scale(0.98);
+    }
+
+    .btn-dark--sm {
+      height: 38px;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    .site-header {
+      width: 100%;
+      background: transparent;
+      position: relative;
+      z-index: 10;
+    }
+
+    .header-inner {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .brand-mark {
+      width: 23px;
+      height: 25px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-wordmark {
+      font-size: 20px;
+      line-height: 25px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      color: var(--ink);
+      padding: 4px 0;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 180ms ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .nav-chevron {
+      width: 10px;
+      height: 10px;
+      display: block;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 698px;
+      overflow: hidden;
+      background: radial-gradient(62% 68% at 50% 0%, var(--bg-tile) 0%, rgba(244, 243, 247, 0) 100%);
+    }
+
+    .hero-flow-wrap {
+      position: absolute;
+      top: 0;
+      right: max(0px, calc(50% - 578px - 100px));
+      width: 800px;
+      height: 580px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-flow-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding-top: 173px;
+      padding-bottom: 80px;
+    }
+
+    .hero-title {
+      max-width: 600px;
+      font-size: 60px;
+      line-height: 63px;
+      font-weight: 700;
+      letter-spacing: -2.5px;
+      color: var(--ink);
+    }
+
+    .hero-line-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 4px;
+      margin-bottom: -4px;
+    }
+
+    .hero-line {
+      display: block;
+      transform: translateY(105%);
+      animation: heroReveal 700ms var(--ease-out) forwards;
+    }
+
+    .hero-line-mask:nth-child(1) .hero-line { animation-delay: 0ms; }
+    .hero-line-mask:nth-child(2) .hero-line { animation-delay: 110ms; }
+    .hero-line-mask:nth-child(3) .hero-line { animation-delay: 220ms; }
+
+    @keyframes heroReveal {
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    .hero-desc {
+      margin-top: 22px;
+      max-width: 350px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--muted-body);
+      opacity: 0;
+      transform: translateY(12px);
+      animation: heroFadeUp 500ms var(--ease-out) 500ms forwards;
+    }
+
+    .hero-cta-wrap {
+      margin-top: 32px;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: heroFadeUp 500ms var(--ease-out) 600ms forwards;
+    }
+
+    @keyframes heroFadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Dotted flow draw animation */
+    .flow-path {
+      fill: none;
+      stroke: var(--line-dot);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 2 7;
+    }
+
+    .flow-mask-path {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 6;
+      stroke-dasharray: 700;
+      stroke-dashoffset: 700;
+      animation: drawFlow 1200ms var(--ease-out) forwards;
+    }
+
+    @keyframes drawFlow {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    /* Section Headings */
+    .section-heading {
+      font-size: 40px;
+      line-height: 46px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      color: var(--ink);
+    }
+
+    /* Benefits */
+    .benefits-section {
+      padding-top: 40px;
+      padding-bottom: 96px;
+    }
+
+    .benefits-grid {
+      margin-top: 64px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .benefit-card {
+      background-color: var(--bg-soft);
+      border-radius: 22px;
+      min-height: 244px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .icon-tile {
+      width: 56px;
+      height: 56px;
+      border-radius: 20px;
+      background-color: var(--bg-tile);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--lime-icon);
+      flex-shrink: 0;
+    }
+
+    .icon-tile svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
+    .benefit-text {
+      margin-top: 24px;
+    }
+
+    .card-title {
+      font-size: 20px;
+      line-height: 25px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+    }
+
+    .card-desc {
+      margin-top: 10px;
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: 400;
+      color: var(--muted-body);
+    }
+
+    /* Services */
+    .services-section {
+      padding-bottom: 100px;
+    }
+
+    .services-row-wrap {
+      margin-top: 64px;
+    }
+
+    .services-row {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+    }
+
+    .service-card {
+      width: 355px;
+      min-height: 256px;
+      background-color: var(--bg-page);
+      border-radius: 17px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.03);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+      transition: box-shadow 200ms ease, transform 600ms var(--ease-out), opacity 600ms var(--ease-out);
+    }
+
+    .service-card:hover {
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.06);
+    }
+
+    .service-card.reveal-pending {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+
+    .service-card.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .service-card-footer {
+      margin-top: 36px;
+      display: flex;
+      align-items: center;
+    }
+
+    .arrow-capsule {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      width: 58px;
+      height: 32px;
+      padding: 3px;
+      border-radius: 30px;
+      background-color: var(--lime-capsule);
+    }
+
+    .arrow-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: var(--ink-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      transition: transform 200ms ease;
+    }
+
+    .service-card:hover .arrow-circle {
+      transform: translateX(4px);
+    }
+
+    .arrow-circle svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+
+    /* Use cases strip */
+    .use-cases-strip {
+      margin-top: 24px;
+      border-top: 1px solid var(--line-rule);
+      background-color: var(--bg-soft);
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+      border-radius: 0 0 20px 20px;
+    }
+
+    .use-cases-label {
+      font-size: 18px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .use-case-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-size: 18px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .use-case-pill--filled {
+      background-color: var(--lime-pill);
+    }
+
+    .use-case-pill--outline {
+      background-color: transparent;
+      border: 1px solid var(--line-dash);
+    }
+
+    /* Process */
+    .process-section {
+      padding-top: 90px;
+      padding-bottom: 100px;
+    }
+
+    .process-panel {
+      background-color: var(--bg-soft);
+      border-radius: 24px;
+      padding: 48px;
+    }
+
+    .process-steps {
+      margin-top: 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .step-row {
+      background-color: var(--bg-page);
+      border-radius: 20px;
+      min-height: 210px;
+      padding: 24px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .step-left {
+      flex: 1;
+      min-width: 0;
+      padding-left: 8px;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--line-step);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 400;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .step-copy {
+      margin-top: 10px;
+      margin-left: 48px;
+      max-width: 460px;
+      font-size: 14px;
+      line-height: 18px;
+      font-weight: 400;
+      color: var(--muted-body);
+    }
+
+    .step-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .step-square {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background-color: var(--lime-square);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: opacity 350ms ease 550ms, transform 350ms var(--ease-out) 550ms;
+    }
+
+    .step-square-inner {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: var(--ink-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .step-drawing {
+      width: 220px;
+      height: 210px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .step-drawing .ring {
+      fill: none;
+      stroke: var(--line-ring);
+      stroke-width: 1;
+      stroke-dasharray: 650;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 800ms var(--ease-out);
+    }
+
+    .step-drawing .solid-part {
+      transition: opacity 350ms ease 550ms, transform 350ms var(--ease-out) 550ms;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .step-row.reveal-pending .step-drawing .ring {
+      stroke-dashoffset: 650;
+    }
+
+    .step-row.reveal-pending .step-drawing .solid-part,
+    .step-row.reveal-pending .step-square {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+
+    /* Mission band */
+    .mission-band {
+      width: 100%;
+      background-color: var(--bg-mission);
+      padding-top: 190px;
+      padding-bottom: 195px;
+      text-align: center;
+    }
+
+    .mission-diagram-wrap {
+      width: 100%;
+      max-width: 550px;
+      margin: 0 auto 90px;
+      transition: transform 900ms var(--ease-out), opacity 900ms var(--ease-out);
+    }
+
+    .mission-diagram-wrap.reveal-pending {
+      transform: scale(0.94);
+      opacity: 0.4;
+    }
+
+    .mission-diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .mission-arm {
+      stroke: var(--ink-white);
+      stroke-width: 1.5;
+      stroke-dasharray: 240;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 550ms var(--ease-out);
+    }
+
+    .mission-diagram-wrap.reveal-pending .mission-arm {
+      stroke-dashoffset: 240;
+    }
+
+    .mission-node {
+      transition: opacity 350ms ease, transform 350ms var(--ease-out);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .mission-diagram-wrap.reveal-pending .mission-node {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+    .mission-statement {
+      max-width: 840px;
+      margin: 0 auto;
+      font-size: 48px;
+      line-height: 53px;
+      font-weight: 700;
+      letter-spacing: -1.6px;
+      color: var(--ink);
+    }
+
+    .mission-cta {
+      margin-top: 25px;
+    }
+
+    /* FAQ */
+    .faq-section {
+      padding-top: 120px;
+      padding-bottom: 100px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 70px;
+      align-items: start;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: opacity 400ms ease;
+    }
+
+    .faq-list.reveal-pending {
+      opacity: 0;
+    }
+
+    .faq-item {
+      background-color: var(--bg-soft);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 17px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .faq-question {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .faq-plus {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: var(--lime-plus);
+      color: var(--ink-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 200ms ease;
+    }
+
+    .faq-plus svg {
+      width: 12px;
+      height: 12px;
+      display: block;
+    }
+
+    .faq-item.is-open .faq-plus {
+      transform: rotate(90deg);
+    }
+
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 250ms ease-in-out;
+    }
+
+    .faq-item.is-open .faq-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-panel-inner {
+      overflow: hidden;
+    }
+
+    .faq-answer {
+      padding: 0 20px 18px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--muted-faq);
+    }
+
+    /* Contact */
+    .contact-section {
+      padding-top: 190px;
+      padding-bottom: 190px;
+      text-align: center;
+    }
+
+    .contact-sub {
+      margin-top: 16px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--muted-body);
+    }
+
+    .contact-form-card {
+      width: 100%;
+      max-width: 480px;
+      margin: 40px auto 0;
+      background-color: var(--bg-page);
+      border: 1px solid var(--line-rule);
+      border-radius: 0 0 20px 20px;
+      padding: 24px 32px 32px;
+      text-align: left;
+    }
+
+    .form-heading {
+      font-size: 20px;
+      line-height: 25px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .contact-form {
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .field-input {
+      width: 100%;
+      height: 38px;
+      background-color: var(--bg-input);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 0 14px;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 150ms ease;
+    }
+
+    .field-input--email {
+      padding-right: 38px;
+    }
+
+    .field-input::placeholder,
+    .field-textarea::placeholder {
+      color: var(--muted-label);
+    }
+
+    .field-input:focus,
+    .field-textarea:focus {
+      border-color: var(--line-dash);
+    }
+
+    .field-at-badge {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: #d9d9de;
+      color: var(--ink-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .field-at-badge svg {
+      width: 12px;
+      height: 12px;
+      display: block;
+    }
+
+    .field-textarea {
+      width: 100%;
+      height: 105px;
+      background-color: var(--bg-input);
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--ink);
+      resize: vertical;
+      outline: none;
+      transition: border-color 150ms ease;
+    }
+
+    .form-submit {
+      width: 100%;
+      height: 38px;
+    }
+
+    .form-status {
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--ink);
+      min-height: 16px;
+    }
+
+    /* Footer */
+    .site-footer {
+      position: relative;
+      width: 100%;
+      background-color: var(--bg-footer);
+      color: var(--ink-white);
+      padding-top: 48px;
+      padding-bottom: 32px;
+      overflow: hidden;
+    }
+
+    .footer-diag-line {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .footer-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    .footer-brand .brand-wordmark {
+      color: var(--ink-white);
+    }
+
+    .footer-label {
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 400;
+      color: var(--muted-label);
+    }
+
+    .footer-links {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-link {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink-white);
+      transition: opacity 150ms ease;
+    }
+
+    .footer-link:hover {
+      opacity: 0.75;
+    }
+
+    .footer-contact-list {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .footer-address-list {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .footer-social-row {
+      margin-top: 48px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .social-circles {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .social-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--footer-circle);
+      color: var(--muted-copy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .social-circle:hover {
+      background-color: #333333;
+      color: var(--ink-white);
+    }
+
+    .social-circle svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+    }
+
+    .footer-copy {
+      margin-top: 32px;
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 400;
+      color: var(--muted-copy);
+    }
+
+    /* Responsive */
+    @media (max-width: 1180px) {
+      .container {
+        padding-left: 40px;
+        padding-right: 40px;
+      }
+      .hero-flow-wrap {
+        right: -100px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: 580px;
+      }
+
+      .hero-content {
+        padding-top: 110px;
+      }
+
+      .hero-title {
+        font-size: 42px;
+        line-height: 46px;
+        letter-spacing: -1.6px;
+      }
+
+      .hero-desc {
+        max-width: 330px;
+      }
+
+      .hero-flow-wrap {
+        opacity: 0.25;
+        right: -180px;
+      }
+
+      .section-heading {
+        font-size: 32px;
+        line-height: 38px;
+      }
+
+      .benefits-grid {
+        grid-template-columns: 1fr;
+        margin-top: 40px;
+      }
+
+      .services-row {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .service-card {
+        width: 100%;
+      }
+
+      .use-cases-strip {
+        padding: 24px 20px;
+        gap: 12px;
+      }
+
+      .use-cases-label,
+      .use-case-pill {
+        font-size: 14px;
+        line-height: 18px;
+      }
+
+      .use-case-pill {
+        padding: 8px 14px;
+      }
+
+      .process-panel {
+        padding: 28px 20px;
+      }
+
+      .process-steps {
+        margin-top: 40px;
+      }
+
+      .step-row {
+        min-height: auto;
+        padding: 20px;
+        align-items: flex-start;
+      }
+
+      .step-left {
+        padding-left: 0;
+      }
+
+      .step-copy {
+        margin-left: 0;
+        margin-top: 12px;
+      }
+
+      .step-drawing {
+        display: none;
+      }
+
+      .step-square {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+      }
+
+      .step-square-inner {
+        width: 18px;
+        height: 18px;
+        font-size: 11px;
+      }
+
+      .mission-band {
+        padding-top: 110px;
+        padding-bottom: 110px;
+      }
+
+      .mission-diagram-wrap {
+        max-width: 360px;
+        margin-bottom: 56px;
+      }
+
+      .mission-statement {
+        font-size: 32px;
+        line-height: 38px;
+        letter-spacing: -1px;
+      }
+
+      .faq-section {
+        padding-top: 80px;
+        padding-bottom: 80px;
+      }
+
+      .faq-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .contact-section {
+        padding-top: 100px;
+        padding-bottom: 100px;
+      }
+
+      .contact-form-card {
+        padding: 24px 20px;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 150ms !important;
+      }
+      .hero-line,
+      .hero-desc,
+      .hero-cta-wrap,
+      .service-card.reveal-pending,
+      .step-row.reveal-pending .step-drawing .ring,
+      .step-row.reveal-pending .step-drawing .solid-part,
+      .step-row.reveal-pending .step-square,
+      .mission-diagram-wrap.reveal-pending,
+      .mission-diagram-wrap.reveal-pending .mission-arm,
+      .mission-diagram-wrap.reveal-pending .mission-node,
+      .faq-list.reveal-pending {
+        opacity: 1 !important;
+        transform: none !important;
+        stroke-dashoffset: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" id="uvod">
+    <div class="container header-inner">
+      <a href="#uvod" class="brand" aria-label="krapek.ai domů">
+        <svg class="brand-mark" viewBox="0 0 23 25" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M0 11.5C0 5.14873 5.14873 0 11.5 0C17.8513 0 23 5.14873 23 11.5V13H0V11.5Z" fill="#000000"/>
+          <rect x="10" y="16" width="13" height="9" rx="4.5" fill="#000000"/>
+        </svg>
+        <span class="brand-wordmark">krapek.ai</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Hlavní navigace">
+        <a href="#vyhody" class="nav-link">Výhody</a>
+        <a href="#sluzby" class="nav-link">
+          <span>Služby</span>
+          <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </a>
+        <a href="#jak-to-funguje" class="nav-link">Jak to funguje</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <a href="#kontakt" class="btn-dark btn-dark--sm">Kontakt</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-flow-wrap" aria-hidden="true">
+        <svg class="hero-flow-svg" viewBox="0 0 800 580" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <mask id="heroFlowMask">
+              <path class="flow-mask-path" style="animation-delay: 0ms" d="M 120 70 L 120 260 C 120 340, 20 370, 20 450 L 20 580"/>
+              <path class="flow-mask-path" style="animation-delay: 60ms" d="M 160 70 L 160 260 C 160 340, 75 370, 75 450 L 75 580"/>
+              <path class="flow-mask-path" style="animation-delay: 120ms" d="M 200 70 L 200 260 C 200 340, 130 370, 130 450 L 130 580"/>
+              <path class="flow-mask-path" style="animation-delay: 180ms" d="M 240 70 L 240 260 C 240 340, 185 370, 185 450 L 185 580"/>
+              <path class="flow-mask-path" style="animation-delay: 240ms" d="M 280 70 L 280 260 C 280 340, 240 370, 240 450 L 240 580"/>
+              <path class="flow-mask-path" style="animation-delay: 300ms" d="M 320 70 L 320 260 C 320 340, 295 370, 295 450 L 295 580"/>
+              <path class="flow-mask-path" style="animation-delay: 360ms" d="M 360 70 L 360 260 C 360 340, 350 370, 350 450 L 350 580"/>
+              <path class="flow-mask-path" style="animation-delay: 420ms" d="M 400 70 L 400 260 C 400 340, 405 370, 405 450 L 405 580"/>
+              <path class="flow-mask-path" style="animation-delay: 480ms" d="M 440 70 L 440 260 C 440 340, 460 370, 460 450 L 460 580"/>
+              <path class="flow-mask-path" style="animation-delay: 540ms" d="M 480 70 L 480 260 C 480 340, 515 370, 515 450 L 515 580"/>
+              <path class="flow-mask-path" style="animation-delay: 600ms" d="M 520 70 L 520 260 C 520 340, 570 370, 570 450 L 570 580"/>
+              <path class="flow-mask-path" style="animation-delay: 660ms" d="M 560 70 L 560 260 C 560 340, 625 370, 625 450 L 625 580"/>
+              <path class="flow-mask-path" style="animation-delay: 720ms" d="M 600 70 L 600 260 C 600 340, 680 370, 680 450 L 680 580"/>
+              <path class="flow-mask-path" style="animation-delay: 780ms" d="M 640 70 L 640 260 C 640 340, 735 370, 735 450 L 735 580"/>
+              <path class="flow-mask-path" style="animation-delay: 840ms" d="M 680 70 L 680 260 C 680 340, 790 370, 790 450 L 790 580"/>
+            </mask>
+          </defs>
+          <g mask="url(#heroFlowMask)">
+            <path class="flow-path" d="M 120 70 L 120 260 C 120 340, 20 370, 20 450 L 20 580"/>
+            <path class="flow-path" d="M 160 70 L 160 260 C 160 340, 75 370, 75 450 L 75 580"/>
+            <path class="flow-path" d="M 200 70 L 200 260 C 200 340, 130 370, 130 450 L 130 580"/>
+            <path class="flow-path" d="M 240 70 L 240 260 C 240 340, 185 370, 185 450 L 185 580"/>
+            <path class="flow-path" d="M 280 70 L 280 260 C 280 340, 240 370, 240 450 L 240 580"/>
+            <path class="flow-path" d="M 320 70 L 320 260 C 320 340, 295 370, 295 450 L 295 580"/>
+            <path class="flow-path" d="M 360 70 L 360 260 C 360 340, 350 370, 350 450 L 350 580"/>
+            <path class="flow-path" d="M 400 70 L 400 260 C 400 340, 405 370, 405 450 L 405 580"/>
+            <path class="flow-path" d="M 440 70 L 440 260 C 440 340, 460 370, 460 450 L 460 580"/>
+            <path class="flow-path" d="M 480 70 L 480 260 C 480 340, 515 370, 515 450 L 515 580"/>
+            <path class="flow-path" d="M 520 70 L 520 260 C 520 340, 570 370, 570 450 L 570 580"/>
+            <path class="flow-path" d="M 560 70 L 560 260 C 560 340, 625 370, 625 450 L 625 580"/>
+            <path class="flow-path" d="M 600 70 L 600 260 C 600 340, 680 370, 680 450 L 680 580"/>
+            <path class="flow-path" d="M 640 70 L 640 260 C 640 340, 735 370, 735 450 L 735 580"/>
+            <path class="flow-path" d="M 680 70 L 680 260 C 680 340, 790 370, 790 450 L 790 580"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="container hero-content">
+        <h1 class="hero-title">
+          <span class="hero-line-mask"><span class="hero-line">Zaměřte se na to, co</span></span>
+          <span class="hero-line-mask"><span class="hero-line">umíte nejlépe. Zbytek</span></span>
+          <span class="hero-line-mask"><span class="hero-line">převezme AI.</span></span>
+        </h1>
+        <p class="hero-desc">
+          Pomáháme firmám i jednotlivcům efektivně nastavit AI technologie a automatizovat každodenní procesy. Získejte více času pro to, co je opravdu důležité.
+        </p>
+        <div class="hero-cta-wrap">
+          <a href="#kontakt" class="btn-dark">Nezávazná konzultace</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits-section" id="vyhody">
+      <div class="container">
+        <h2 class="section-heading">Co vám AI přinese</h2>
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <div class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="8"></circle>
+                <circle cx="12" cy="12" r="3"></circle>
+                <line x1="19" y1="5" x2="14" y2="10"></line>
+                <polyline points="15 5 19 5 19 9"></polyline>
+              </svg>
+            </div>
+            <div class="benefit-text">
+              <h3 class="card-title">Úspora času</h3>
+              <p class="card-desc">Automatizujte opakující se úkoly a uvolněte čas pro strategii a kreativitu.</p>
+            </div>
+          </article>
+
+          <article class="benefit-card">
+            <div class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="20" x2="20" y2="20"></line>
+                <line x1="7" y1="20" x2="7" y2="14"></line>
+                <line x1="12" y1="20" x2="12" y2="10"></line>
+                <line x1="17" y1="20" x2="17" y2="6"></line>
+              </svg>
+            </div>
+            <div class="benefit-text">
+              <h3 class="card-title">Růst byznysu</h3>
+              <p class="card-desc">Rychleji reagujte na poptávku a zlepšete zkušenosti svých klientů.</p>
+            </div>
+          </article>
+
+          <article class="benefit-card">
+            <div class="icon-tile" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 3 5 14 12 14 11 21 19 10 12 10 13 3"></polygon>
+              </svg>
+            </div>
+            <div class="benefit-text">
+              <h3 class="card-title">Rychlejší zpracování</h3>
+              <p class="card-desc">AI zkracuje čas potřebný k vyřízení dotazů, zpracování dat a tvorbě obsahu.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services-section" id="sluzby">
+      <div class="container">
+        <h2 class="section-heading">Co pro vás umíme nastavit</h2>
+
+        <div class="services-row-wrap">
+          <div class="services-row" data-reveal-group="services">
+            <article class="service-card" style="transition-delay: 0ms;">
+              <div>
+                <h3 class="card-title">AI audit a strategie</h3>
+                <p class="card-desc">Provedeme vás analýzou vašeho byznysu a identifikujeme místa, kde AI nejvíc pomůže.</p>
+              </div>
+              <div class="service-card-footer">
+                <a href="#kontakt" class="arrow-capsule" aria-label="Více o AI auditu a strategii">
+                  <span class="arrow-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="13 6 19 12 13 18"></polyline>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </article>
+
+            <article class="service-card" style="transition-delay: 90ms;">
+              <div>
+                <h3 class="card-title">Automatizace procesů</h3>
+                <p class="card-desc">Nastavíme AI workflow pro e-maily, reporting, nabídky nebo interní procesy.</p>
+              </div>
+              <div class="service-card-footer">
+                <a href="#kontakt" class="arrow-capsule" aria-label="Více o automatizaci procesů">
+                  <span class="arrow-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="13 6 19 12 13 18"></polyline>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </article>
+
+            <article class="service-card" style="transition-delay: 180ms;">
+              <div>
+                <h3 class="card-title">Prototyp a nasazení</h3>
+                <p class="card-desc">Vytvoříme funkční AI řešení a pomůžeme ho zaintegrovat do vašeho každodenního provozu.</p>
+              </div>
+              <div class="service-card-footer">
+                <a href="#kontakt" class="arrow-capsule" aria-label="Více o prototypu a nasazení">
+                  <span class="arrow-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="13 6 19 12 13 18"></polyline>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Use cases strip -->
+        <div class="use-cases-strip">
+          <span class="use-cases-label">Příklady použití:</span>
+          <span class="use-case-pill use-case-pill--filled">Automatizace</span>
+          <span class="use-case-pill use-case-pill--outline">Příchozí komunikace</span>
+          <span class="use-case-pill use-case-pill--outline">Práce s dokumenty</span>
+          <span class="use-case-pill use-case-pill--outline">Interní znalosti</span>
+          <span class="use-case-pill use-case-pill--outline">Reporting a data</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="process-section" id="jak-to-funguje">
+      <div class="container">
+        <div class="process-panel">
+          <h2 class="section-heading">Jak to funguje</h2>
+
+          <div class="process-steps">
+            <!-- Step 1 -->
+            <div class="step-row" data-reveal="step">
+              <div class="step-left">
+                <div class="step-header">
+                  <span class="step-num">1</span>
+                  <h3 class="card-title">Analýza a audit</h3>
+                </div>
+                <p class="step-copy">
+                  Nejprve si uděláme přehled o vaší činnosti a procesech. Dozvíme se, kde se nejvíc ztrácí čas a kde AI může nejvíc pomoci.
+                </p>
+              </div>
+              <div class="step-right">
+                <div class="step-square" aria-hidden="true">
+                  <span class="step-square-inner">×</span>
+                </div>
+                <svg class="step-drawing" viewBox="0 0 220 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <ellipse class="ring" cx="110" cy="105" rx="92" ry="62" transform="rotate(-18 110 105)"/>
+                  <ellipse class="ring" cx="110" cy="105" rx="80" ry="54" transform="rotate(-8 110 105)"/>
+                  <ellipse class="ring" cx="110" cy="105" rx="68" ry="46" transform="rotate(2 110 105)"/>
+                  <ellipse class="ring" cx="110" cy="105" rx="56" ry="38" transform="rotate(12 110 105)"/>
+                  <ellipse class="ring" cx="110" cy="105" rx="44" ry="30" transform="rotate(22 110 105)"/>
+                  <ellipse class="ring" cx="110" cy="105" rx="32" ry="22" transform="rotate(32 110 105)"/>
+                  <circle class="solid-part" cx="110" cy="105" r="18" fill="#f4f3f7" stroke="#dddddd" stroke-width="1"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step-row" data-reveal="step">
+              <div class="step-left">
+                <div class="step-header">
+                  <span class="step-num">2</span>
+                  <h3 class="card-title">Navržení řešení</h3>
+                </div>
+                <p class="step-copy">
+                  Navrhneme konkrétní AI workflow nebo nástroj šitý na míru. Probereme technologie, integrace i způsoby, jak AI efektivně zapojit do provozu.
+                </p>
+              </div>
+              <div class="step-right">
+                <div class="step-square" aria-hidden="true">
+                  <span class="step-square-inner">×</span>
+                </div>
+                <svg class="step-drawing" viewBox="0 0 220 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <ellipse class="ring" cx="110" cy="105" rx="94" ry="64"/>
+                  <ellipse class="ring" cx="110" cy="105" rx="46" ry="74"/>
+                  <circle class="solid-part" cx="110" cy="105" r="26" fill="#f4f3f7" stroke="#dddddd" stroke-width="1"/>
+                  <path class="solid-part" d="M 88 169 A 22 22 0 0 1 132 169 Z" fill="#f4f3f7" stroke="#dddddd" stroke-width="1"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step-row" data-reveal="step">
+              <div class="step-left">
+                <div class="step-header">
+                  <span class="step-num">3</span>
+                  <h3 class="card-title">Implementace a školení</h3>
+                </div>
+                <p class="step-copy">
+                  Nastavíme řešení a zaintegrujeme ho do vašich systémů. Získáte návody, podporu a jistotu, že AI začne fungovat.
+                </p>
+              </div>
+              <div class="step-right">
+                <div class="step-square" aria-hidden="true">
+                  <span class="step-square-inner">×</span>
+                </div>
+                <svg class="step-drawing" viewBox="0 0 220 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle class="ring" cx="110" cy="105" r="76"/>
+                  <circle class="solid-part" cx="110" cy="105" r="30" fill="#f4f3f7" stroke="#dddddd" stroke-width="1"/>
+                  <circle class="solid-part" cx="110" cy="29" r="7" fill="#f4f3f7" stroke="#dddddd" stroke-width="1"/>
+                  <circle class="solid-part" cx="110" cy="181" r="7" fill="#f4f3f7" stroke="#dddddd" stroke-width="1"/>
+                  <circle class="solid-part" cx="34" cy="105" r="7" fill="#f4f3f7" stroke="#dddddd" stroke-width="1"/>
+                  <circle class="solid-part" cx="186" cy="105" r="7" fill="#f4f3f7" stroke="#dddddd" stroke-width="1"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission band -->
+    <section class="mission-band">
+      <div class="container">
+        <div class="mission-diagram-wrap" data-reveal="mission" role="img" aria-label="Síťový diagram propojení AI nástrojů a firemních procesů">
+          <svg class="mission-diagram-svg" viewBox="0 0 550 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Outer dashed rings -->
+            <circle cx="275" cy="220" r="230" stroke="#cccccc" stroke-width="1" stroke-dasharray="3 6"/>
+            <circle cx="275" cy="220" r="196" stroke="#cccccc" stroke-width="1" stroke-dasharray="3 6"/>
+            <!-- Small dots on dashed rings -->
+            <circle cx="112" cy="108" r="2.5" fill="#cccccc"/>
+            <circle cx="448" cy="120" r="2.5" fill="#cccccc"/>
+            <circle cx="430" cy="360" r="2.5" fill="#cccccc"/>
+            <circle cx="105" cy="335" r="2.5" fill="#cccccc"/>
+
+            <!-- Main white disc 320px -->
+            <circle cx="275" cy="220" r="160" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+
+            <!-- Inner concentric ripple rings -->
+            <ellipse cx="275" cy="220" rx="136" ry="128" transform="rotate(8 275 220)" stroke="#eeeeee" stroke-width="1"/>
+            <ellipse cx="275" cy="220" rx="108" ry="102" transform="rotate(-10 275 220)" stroke="#eeeeee" stroke-width="1"/>
+            <ellipse cx="275" cy="220" rx="80" ry="74" transform="rotate(14 275 220)" stroke="#eeeeee" stroke-width="1"/>
+            <ellipse cx="275" cy="220" rx="52" ry="48" transform="rotate(-8 275 220)" stroke="#eeeeee" stroke-width="1"/>
+
+            <!-- Thin white arms from hub to nodes -->
+            <line class="mission-arm" style="transition-delay: 200ms" x1="275" y1="220" x2="128" y2="132"/>
+            <line class="mission-arm" style="transition-delay: 280ms" x1="275" y1="220" x2="412" y2="112"/>
+            <line class="mission-arm" style="transition-delay: 360ms" x1="275" y1="220" x2="442" y2="255"/>
+            <line class="mission-arm" style="transition-delay: 440ms" x1="275" y1="220" x2="368" y2="362"/>
+            <line class="mission-arm" style="transition-delay: 520ms" x1="275" y1="220" x2="165" y2="352"/>
+            <line class="mission-arm" style="transition-delay: 600ms" x1="275" y1="220" x2="108" y2="248"/>
+            <line class="mission-arm" style="transition-delay: 680ms" x1="275" y1="220" x2="262" y2="62"/>
+
+            <!-- Central white 60px hub -->
+            <circle cx="275" cy="220" r="30" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+
+            <!-- Four solid white circles (56, 44, 44, 36px) -->
+            <circle class="mission-node" style="transition-delay: 420ms" cx="128" cy="132" r="28" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+            <circle class="mission-node" style="transition-delay: 500ms" cx="442" cy="255" r="22" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+            <circle class="mission-node" style="transition-delay: 580ms" cx="165" cy="352" r="22" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+            <circle class="mission-node" style="transition-delay: 660ms" cx="262" cy="62" r="18" fill="#ffffff" stroke="#dddddd" stroke-width="1"/>
+
+            <!-- Three #e1edb9 lime squares (40, 36, 34px, rx 12) -->
+            <rect class="mission-node" style="transition-delay: 460ms" x="392" y="92" width="40" height="40" rx="12" fill="#e1edb9"/>
+            <rect class="mission-node" style="transition-delay: 540ms" x="350" y="344" width="36" height="36" rx="12" fill="#e1edb9"/>
+            <rect class="mission-node" style="transition-delay: 620ms" x="91" y="231" width="34" height="34" rx="12" fill="#e1edb9"/>
+          </svg>
+        </div>
+
+        <h2 class="mission-statement">
+          Naším cílem je zpřístupnit pokročilé technologie, aby byly srozumitelné a přinášely okamžitou hodnotu.
+        </h2>
+
+        <div class="mission-cta">
+          <a href="#kontakt" class="btn-dark">Chci se dozvědět více</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+      <div class="container faq-grid">
+        <div>
+          <h2 class="section-heading">Časté dotazy</h2>
+        </div>
+
+        <div class="faq-list" data-reveal="faq">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">Jaké oblasti může AI ve firmě zlepšit?</span>
+              <span class="faq-plus" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Nejčastěji automatizujeme příchozí komunikaci, zpracování dokumentů a faktur, práci s interními znalostmi, tvorbu nabídek, reporting a napojení na CRM.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">Je AI vhodná i pro malé firmy?</span>
+              <span class="faq-plus" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Ano. Právě startupy, malé a střední firmy i jednotlivci pociťují úsporu času nejrychleji, protože i jedna dobře nastavená automatizace ušetří desítky hodin měsíčně.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">Co všechno AI zvládne?</span>
+              <span class="faq-plus" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Od AI agentů, chatbotů a voicebotů přes Custom GPTs a vektorové databáze (RAG) až po plné propojení nástrojů přes OpenAI API, Make.com, Zapier, Airtable, Notion či Python.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">Dá se AI napojit na naše stávající systémy?</span>
+              <span class="faq-plus" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Většinu moderních nástrojů, e-mailů, tabulek i CRM umíme propojit přímo bez nutnosti měnit váš zaběhnutý způsob práce.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">Co když se necítím technicky zdatný/á?</span>
+              <span class="faq-plus" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Vše vysvětlujeme lidsky a bez zbytečného žargonu. Řešení nastavíme za vás, předáme srozumitelné návody a v případě zájmu zaškolíme celý tým.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="faq-question">Kolik to bude stát?</span>
+              <span class="faq-plus" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner">
+                <p class="faq-answer">Cena se odvíjí od rozsahu projektu. Úvodní konzultace je nezávazná a po krátké analýze dostanete jasný návrh i předpokládanou návratnost.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section" id="kontakt">
+      <div class="container">
+        <h2 class="section-heading">Spojte se s námi</h2>
+        <p class="contact-sub">Vyplňte formulář a my se ozveme co nejdříve.</p>
+
+        <div class="contact-form-card">
+          <h3 class="form-heading">Chci se dozvědět více o AI ve<br>vašem byznysu</h3>
+
+          <form class="contact-form" id="contactForm" action="/api/kontakt" method="post" novalidate>
+            <input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+            <div class="field-wrap">
+              <input type="text" name="name" class="field-input" placeholder="Jméno" required aria-label="Jméno">
+            </div>
+
+            <div class="field-wrap">
+              <input type="email" name="email" class="field-input field-input--email" placeholder="E-mail" required aria-label="E-mail">
+              <span class="field-at-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path>
+                </svg>
+              </span>
+            </div>
+
+            <div class="field-wrap">
+              <textarea name="message" class="field-textarea" placeholder="Zde napište zprávu..." required aria-label="Zpráva"></textarea>
+            </div>
+
+            <button type="submit" class="btn-dark form-submit">Odeslat dotaz</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <svg class="footer-diag-line" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" y1="360" x2="1440" y2="0" stroke="#333333" stroke-width="1"/>
+    </svg>
+
+    <div class="container footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#uvod" class="brand" aria-label="krapek.ai domů">
+            <svg class="brand-mark" viewBox="0 0 23 25" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M0 11.5C0 5.14873 5.14873 0 11.5 0C17.8513 0 23 5.14873 23 11.5V13H0V11.5Z" fill="#ffffff"/>
+              <rect x="10" y="16" width="13" height="9" rx="4.5" fill="#ffffff"/>
+            </svg>
+            <span class="brand-wordmark">krapek.ai</span>
+          </a>
+        </div>
+
+        <div>
+          <div class="footer-label">Web</div>
+          <div class="footer-links">
+            <a href="#uvod" class="footer-link">Úvod</a>
+            <a href="#vyhody" class="footer-link">Výhody</a>
+            <a href="#sluzby" class="footer-link">Služby</a>
+            <a href="#jak-to-funguje" class="footer-link">Jak to funguje</a>
+            <a href="#faq" class="footer-link">FAQ</a>
+            <a href="#kontakt" class="footer-link">Kontakt</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-label">Kontakt</div>
+          <div class="footer-contact-list">
+            <a href="mailto:info@krapek.ai" class="footer-link">info@krapek.ai</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-label">Adresy</div>
+          <div class="footer-address-list">
+            <div class="footer-link">Vlněna 5, 602 00 Brno</div>
+            <div class="footer-link">Mariánské náměstí 123, 686 01 Uherské Hradiště</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-social-row">
+        <span class="footer-label">Sledujte nás</span>
+        <div class="social-circles">
+          <a href="https://www.linkedin.com/in/petrkrapek" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"/>
+            </svg>
+          </a>
+          <a href="mailto:info@krapek.ai" class="social-circle" aria-label="E-mail">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+              <polyline points="3 7 12 13 21 7"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <p class="footer-copy">Copyright © 2026, krapek.ai. Všechna práva vyhrazena.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Scroll reveals
+      if (!reducedMotion && 'IntersectionObserver' in window) {
+        const serviceCards = document.querySelectorAll('.service-card');
+        const stepRows = document.querySelectorAll('[data-reveal="step"]');
+        const missionWrap = document.querySelector('[data-reveal="mission"]');
+        const faqList = document.querySelector('[data-reveal="faq"]');
+
+        const targets = [];
+        serviceCards.forEach((el) => { el.classList.add('reveal-pending'); targets.push(el); });
+        stepRows.forEach((el) => { el.classList.add('reveal-pending'); targets.push(el); });
+        if (missionWrap) { missionWrap.classList.add('reveal-pending'); targets.push(missionWrap); }
+        if (faqList) { faqList.classList.add('reveal-pending'); targets.push(faqList); }
+
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('reveal-pending');
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+        targets.forEach((el) => observer.observe(el));
+      }
+
+      // FAQ accordion
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach((item) => {
+        const trigger = item.querySelector('.faq-trigger');
+        if (!trigger) return;
+        trigger.addEventListener('click', () => {
+          const isOpen = item.classList.toggle('is-open');
+          trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      });
+
+      // Contact form
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('formStatus');
+      if (form && status) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = form.elements.name.value.trim();
+          const email = form.elements.email.value.trim();
+          const message = form.elements.message.value.trim();
+
+          if (!name || !email || !message) {
+            status.textContent = 'Vyplňte prosím všechna pole formuláře.';
+            return;
+          }
+          const btn = form.querySelector('button[type="submit"]');
+          if (btn) btn.disabled = true;
+          status.textContent = 'Odesílám…';
+          fetch('/api/kontakt', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: name, email: email, message: message, web: form.elements.web ? form.elements.web.value : '' })
+          }).then((r) => r.json().catch(() => ({})).then((d) => ({ ok: r.ok, d: d })))
+            .then((res) => {
+              if (res.ok && res.d.ok) {
+                status.textContent = 'Děkujeme za zprávu. Ozveme se vám co nejdříve na ' + email + '.';
+                form.reset();
+              } else if (res.d && res.d.error === 'invalid') {
+                status.textContent = 'Zkontrolujte prosím zadaný e-mail.';
+              } else {
+                throw new Error('send');
+              }
+            })
+            .catch(() => {
+              const body = message + '\n\n' + name + ' (' + email + ')';
+              status.textContent = 'Zprávu se nepodařilo odeslat. Otevírám e-mail, případně pište na info@krapek.ai.';
+              window.location.href = 'mailto:info@krapek.ai?subject=' + encodeURIComponent('Dotaz z webu krapek.ai') + '&body=' + encodeURIComponent(body);
+            })
+            .finally(() => { if (btn) btn.disabled = false; });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

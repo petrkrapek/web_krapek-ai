@@ -1,0 +1,8 @@
+# As a condition of accessing this website, you agree to abide by the following content signals.
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://krapek.ai/sitemap.xml
